@@ -7,6 +7,6 @@
         android:right="0dp"
         android:top="0dp" />
 
-    <solid android:color="@color/light_and_dark" />
+    <solid android:color="@color/tab_background_color" />
     <size android:height="20dp" />
 </shape>

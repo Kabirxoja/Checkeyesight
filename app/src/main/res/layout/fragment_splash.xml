@@ -7,7 +7,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/dark_night"
-    android:fitsSystemWindows="true"
     app:layoutDescription="@xml/fragment_splash_scene"
     tools:context=".splash.SplashFragment"
     >

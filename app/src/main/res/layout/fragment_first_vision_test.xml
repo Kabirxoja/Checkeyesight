@@ -16,7 +16,8 @@
         android:layout_margin="8dp"
         android:layout_below="@id/progressBar"
         android:textSize="14sp"
-        android:text="EsC"
+        android:textColor="@color/only_night"
+        android:text="@string/vision_test_symbol"
 
 
         />
@@ -69,6 +70,7 @@
         android:layout_height="24dp"
         android:layout_alignParentEnd="true"
         android:layout_marginHorizontal="10dp"
+        android:gravity="center_vertical"
         android:text="0/0"
         android:textColor="@color/main_color" />
 

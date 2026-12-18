@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Check Eyesight</string>
+    <string name="check_eyesight">Проверка зрения</string>
+    <string name="title_home">Проверка зрения</string>
+    <string name="left_eye_test_title">Тест левого глаза</string>
+    <string name="near_vision_test_title">Тест зрения вблизи</string>
+    <string name="daltonism_test_title">Тест на дальтонизм</string>
+    <string name="ad_not_loaded">Извините, продолжить можно только после показа рекламы.</string>
     <!-- Strings used for fragments for navigation -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 
@@ -98,19 +104,19 @@
     <string name="exercise_massage_eyes">Массаж глаз. Легкое надавливание с вибрированием</string>
 
 
-    <string name="near_vision_test_level_250">This text has the largest font and is the initial test</string>
-    <string name="near_vision_test_level_200">The text is getting smaller and its level is 200</string>
-    <string name="near_vision_test_level_160">The text is getting smaller and its level is 160</string>
-    <string name="near_vision_test_level_125">The text is getting smaller and its level is 125</string>
-    <string name="near_vision_test_level_100">The text is getting smaller and its level is 100</string>
-    <string name="near_vision_test_level_80">The text is getting smaller and its level is 80</string>
-    <string name="near_vision_test_level_63">The text is getting smaller and its level is 63</string>
-    <string name="near_vision_test_level_50">The text is getting smaller and its level is 50</string>
-    <string name="near_vision_test_level_40">The text is getting smaller and its level is 40</string>
-    <string name="near_vision_test_level_32">The text is getting smaller and its level is 32</string>
-    <string name="near_vision_test_level_25">The text is getting smaller and its level is 25</string>
-    <string name="near_vision_test_level_20">The text is getting smaller and its level is 20</string>
-    <string name="near_vision_test_level_16">The text is getting smaller and its level is 16</string>
+    <string name="near_vision_test_level_250">Этот текст набран самым крупным шрифтом — начальный уровень теста</string>
+    <string name="near_vision_test_level_200">Текст становится меньше, уровень 200</string>
+    <string name="near_vision_test_level_160">Текст становится меньше, уровень 160</string>
+    <string name="near_vision_test_level_125">Текст становится меньше, уровень 125</string>
+    <string name="near_vision_test_level_100">Текст становится меньше, уровень 100</string>
+    <string name="near_vision_test_level_80">Текст становится меньше, уровень 80</string>
+    <string name="near_vision_test_level_63">Текст становится меньше, уровень 63</string>
+    <string name="near_vision_test_level_50">Текст становится меньше, уровень 50</string>
+    <string name="near_vision_test_level_40">Текст становится меньше, уровень 40</string>
+    <string name="near_vision_test_level_32">Текст становится меньше, уровень 32</string>
+    <string name="near_vision_test_level_25">Текст становится меньше, уровень 25</string>
+    <string name="near_vision_test_level_20">Текст становится меньше, уровень 20</string>
+    <string name="near_vision_test_level_16">Текст становится меньше, уровень 16</string>
 
     <string name="info_duochrome_test">
      Дуохромный тест обычно используется для оценки того, дальнозорки вы или близоруки (или слишком слабы или слишком сильны линзы, которые вы носите). Этот тест работает по принципу, что длины волн красного и зеленого света фокусируются глазом немного по-разному: красный цвет ближе к сетчатке глаза при близорукости (то есть четче), а зеленый фокусируется ближе к сетчатке глаза при дальнозоркости.
@@ -235,5 +241,21 @@
     <string name="alarm_title">Пора делать упражнения для глаз!</string>
 
 
+    <string name="bluetooth_screen_device">Устройство с экраном</string><string name="bluetooth_controller_device">Устройство управления</string><string name="bluetooth_listen">Ожидать</string><string name="status">Статус</string><string name="bluetooth_devices">Устройства</string><string name="bluetooth_unavailable">Bluetooth недоступен</string><string name="bluetooth_visible">Устройство видно рядом — нажмите «Ожидать»</string><string name="bluetooth_not_discoverable">Устройство не видно — отправитель не сможет его найти</string><string name="bluetooth_permission_required">Необходимо разрешение Bluetooth</string><string name="bluetooth_listening">Ожидание подключения</string><string name="bluetooth_connected">Подключено</string><string name="bluetooth_connection_failed">Не удалось подключиться</string><string name="bluetooth_connection_lost">Соединение потеряно</string><string name="bluetooth_select_device">Выберите устройство</string><string name="bluetooth_searching">Поиск устройств поблизости…</string><string name="bluetooth_discovery_failed">Не удалось начать поиск</string><string name="bluetooth_pairing">Сопряжение с %1$s…</string><string name="bluetooth_pairing_failed">Не удалось начать сопряжение</string><string name="bluetooth_not_supported">Bluetooth не поддерживается</string><string name="bluetooth_permission_denied">Разрешение Bluetooth отклонено</string><string name="unknown_device">Неизвестное устройство</string><string name="device_paired">Сопряжено</string><string name="tap_to_pair">Нажмите для сопряжения</string><string name="save_time">Сохранить время</string><string name="content_description_add">Добавить</string><string name="dialog_title">Заголовок</string>
+    <string name="error_generic">Ошибка</string><string name="update_failed">Не удалось обновить!</string><string name="update_successful">Обновление выполнено успешно!</string><string name="share_via">Поделиться через</string><string name="bluetooth_test_measurement">LogMAR: %1$s\nРазмер: %2$s мм\nРасстояние: 4 м</string><string name="vision_test_measurement">LogMAR: %1$s\nРазмер изображения: %2$s\nРасстояние: %3$s</string><string name="alarm_preview">Вс, 20:00</string>
+    <string name="bluetooth_receiver">Приёмник</string><string name="bluetooth_sender">Отправитель</string><string name="bluetooth_make_visible">Сделать устройство видимым</string><string name="bluetooth_make_visible_status">Включите видимость, чтобы другое устройство могло найти это устройство</string><string name="bluetooth_search_devices">Найти Bluetooth-устройства</string><string name="bluetooth_connection_image_description">Соединение между двумя Bluetooth-устройствами</string><string name="bluetooth_test_symbol_description">Символ проверки зрения</string>
+    <string name="vision_screening_result">Ваш предполагаемый уровень зрения: LogMAR %1$.1f</string>
+    <string name="vision_screening_notice">Этот результат предназначен только для скрининга.\nДля медицинского заключения обратитесь к офтальмологу.</string>
+    <string name="bluetooth_receiver_hint">Показывайте символы теста на этом устройстве. Устройство управления подключится к нему.</string>
+    <string name="bluetooth_sender_hint">Найдите устройство с экраном и выберите его в списке.</string>
+    <string name="bluetooth_no_devices">Найденные устройства появятся здесь.</string>
+    <string name="bluetooth_choose_direction">Выберите направление буквы E на экране</string>
+    <string name="bluetooth_direction_up">Вверх</string>
+    <string name="bluetooth_direction_right">Вправо</string>
+    <string name="bluetooth_direction_down">Вниз</string>
+    <string name="bluetooth_direction_left">Влево</string>
+    <string name="bluetooth_question_progress">Вопрос %1$d из %2$d</string>
+    <string name="bluetooth_waiting_other_eye">Тест левого глаза завершён. Следуйте инструкциям на устройстве управления.</string>
+    <string name="bluetooth_test_finished">Тест завершён. Результат отображается на устройстве управления.</string>
 </resources>
 

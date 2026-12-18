@@ -1,6 +1,6 @@
 package uz.kabir.checkeyesight.exercises.recovery
 
-import android.graphics.drawable.AnimatedVectorDrawable
+import android.graphics.drawable.Animatable
 import android.os.*
 import android.util.Log
 import android.view.LayoutInflater
@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.view.animation.Animation
 import android.view.animation.AnimationUtils
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.core.content.ContextCompat
@@ -242,21 +243,15 @@ class MainRecoveryFragment : Fragment() {
 
 
     private fun playToPause() {
-        binding.nextTimerBtn.setImageResource(R.drawable.play_to_pause)
-        val avdPlayToPause = binding.nextTimerBtn.drawable as AnimatedVectorDrawable
-        avdPlayToPause.start()
+        setTimerIcon(binding.nextTimerBtn, R.drawable.play_to_pause, R.drawable.ic_pause)
     }
 
     private fun pauseToPlay() {
-        binding.nextTimerBtn.setImageResource(R.drawable.pause_to_play)
-        val avdPauseToPlay = binding.nextTimerBtn.drawable as AnimatedVectorDrawable
-        avdPauseToPlay.start()
+        setTimerIcon(binding.nextTimerBtn, R.drawable.pause_to_play, R.drawable.ic_play)
     }
 
     private fun pauseToPlayMain() {
-        binding.mainTimerBtn.setImageResource(R.drawable.play_to_pause)
-        val avdPauseToPlay = binding.mainTimerBtn.drawable as AnimatedVectorDrawable
-        avdPauseToPlay.start()
+        setTimerIcon(binding.mainTimerBtn, R.drawable.play_to_pause, R.drawable.ic_pause)
 
         binding.myAnimationView.resumeAnimation()
 
@@ -264,11 +259,19 @@ class MainRecoveryFragment : Fragment() {
     }
 
     private fun playToPauseMain() {
-        binding.mainTimerBtn.setImageResource(R.drawable.pause_to_play)
-        val avdPauseToPlay = binding.mainTimerBtn.drawable as AnimatedVectorDrawable
-        avdPauseToPlay.start()
+        setTimerIcon(binding.mainTimerBtn, R.drawable.pause_to_play, R.drawable.ic_play)
         binding.myAnimationView.pauseAnimation()
 
+    }
+
+    private fun setTimerIcon(button: ImageView, animatedIcon: Int, staticIcon: Int) {
+        button.setImageResource(animatedIcon)
+        val drawable = button.drawable
+        if (drawable is Animatable) {
+            drawable.start()
+        } else {
+            button.setImageResource(staticIcon)
+        }
     }
 
 

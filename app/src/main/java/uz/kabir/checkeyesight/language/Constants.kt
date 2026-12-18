@@ -6,4 +6,5 @@ object Constants {
     const val LANGUAGE_COUNTRY = "languageCountry"
     const val LANGUAGE = "language"
     const val KEY_PENDING_NAV = "pending_navigation"
+    const val KEY_LEGACY_LOCALE_MIGRATED = "legacy_locale_migrated"
 }

@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- App design tokens: dark theme -->
+    <color name="primary_color">#5CC9C9</color>
+    <color name="on_primary_color">#062A2A</color>
+    <color name="surface_color">#0A3535</color>
+    <color name="on_surface_color">#E9F4F4</color>
+    <color name="tab_background_color">@color/tab_dark_background</color>
+    <color name="tab_container_bg">@color/tab_background_color</color>
+    <color name="tab_selected_indicator_color">@color/tab_dark_selected_background</color>
+    <color name="tab_text_color">@color/tab_dark_text</color>
+    <color name="tab_selected_text_color">@color/tab_dark_selected_text</color>
+    <color name="tab_selected_text">@color/tab_selected_text_color</color>
+    <color name="button_background_color">#5CC9C9</color>
+    <color name="button_text_color">#062A2A</color>
+    <color name="result_seekbar_progress">#5CC9C9</color>
+    <color name="info_button_background">#3FAEAE</color>
+    <color name="info_button_icon">#062A2A</color>
     <color name="purple_200">#e9f4f4</color>
     <color name="purple_500">#e9f4f4</color>
     <color name="purple_700">#FF3700B3</color>
@@ -15,6 +31,10 @@
     <color name="color_blindness_text">#ADFFAD</color>
 
     <color name="dark_night">#0a3535</color>
+    <color name="main_color">#1D8E98</color>
+    <color name="only_night">#063C3C</color>
+    <color name="only_light">#0A3535</color>
+    <color name="pale_color">#315B5B</color>
 
     <color name="tab_text_unselected">#FFFFFFFF</color>
 
@@ -30,4 +50,9 @@
     <color name="line_chart_color_1">#FFC107</color>
     <color name="line_chart_color_2">#36F4A2</color>
 
+    <color name="test_button_background">@color/button_background_color</color>
+    <color name="test_button_text">@color/button_text_color</color>
+    <color name="test_text_primary">#E9F4F4</color>
+
+    <color name="bluetooth_device_row">#E9F5F5</color>
 </resources>

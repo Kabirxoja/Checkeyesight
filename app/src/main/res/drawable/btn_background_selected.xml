@@ -7,9 +7,9 @@
         android:right="0dp"
         android:top="0dp" />
 
-    <solid android:color="@color/dark_night" />
+    <solid android:color="@color/button_background_color" />
     <size android:height="20dp" />
     <stroke
-        android:width="1sp"
+        android:width="1dp"
         android:color="@color/white" />
 </shape>

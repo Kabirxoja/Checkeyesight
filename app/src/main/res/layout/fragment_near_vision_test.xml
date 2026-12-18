@@ -7,7 +7,7 @@
     android:id="@+id/layoutSwipe"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
+    android:background="@color/white_to_night"
     tools:context=".nearvisiontest.NearVisionFragment">
 
     <TextView
@@ -15,7 +15,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:fontFamily="sans-serif-medium"
-        android:textColor="@color/black"
+        android:textColor="@color/test_text_primary"
         android:textSize="14.2mm"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

@@ -106,13 +106,40 @@
             />
     </RelativeLayout>
 
+    <TextView
+        android:id="@+id/screening_result"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="20dp"
+        android:gravity="center"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/relativeLayout3" />
+
+    <TextView
+        android:id="@+id/screening_notice"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="@string/vision_screening_notice"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/screening_result" />
+
     <LinearLayout
         android:id="@+id/to_home"
-        android:layout_width="wrap_content"
+        android:layout_width="220dp"
         android:layout_height="48dp"
         android:layout_marginTop="16dp"
         android:background="@drawable/bg_tab_unselected"
-        android:minWidth="150dp"
         android:orientation="horizontal"
         android:padding="6dp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -149,17 +176,16 @@
 
     <LinearLayout
         android:id="@+id/to_history"
-        android:layout_width="wrap_content"
+        android:layout_width="220dp"
         android:layout_height="48dp"
-        android:layout_marginTop="64dp"
+        android:layout_marginTop="20dp"
         android:background="@drawable/bg_tab_unselected"
-        android:minWidth="150dp"
         android:orientation="horizontal"
         android:padding="6dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/relativeLayout3">
+        app:layout_constraintTop_toBottomOf="@+id/screening_notice">
 
         <ImageView
             android:layout_width="32dp"
@@ -218,7 +244,7 @@
         android:max="13"
         android:padding="4dp"
         android:progressBackgroundTint="@color/white"
-        android:progressTint="@color/only_night"
+        android:progressTint="@color/result_seekbar_progress"
         android:thumb="@drawable/ic_seekbar_indicator"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

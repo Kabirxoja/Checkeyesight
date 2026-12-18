@@ -1,6 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <!-- App design tokens: light theme -->
+    <color name="primary_color">#126060</color>
+    <color name="on_primary_color">#FFFFFFFF</color>
+    <color name="surface_color">#FFFFFFFF</color>
+    <color name="on_surface_color">#0A3535</color>
+
+    <!-- Explicit tab colors are also used when uiMode changes without Activity recreation. -->
+    <color name="tab_light_background">#E9F5F5</color>
+    <color name="tab_light_selected_background">#126060</color>
+    <color name="tab_light_text">#990A3535</color>
+    <color name="tab_light_selected_text">#FFFFFFFF</color>
+    <color name="tab_dark_background">#126060</color>
+    <color name="tab_dark_selected_background">#5CC9C9</color>
+    <color name="tab_dark_text">#FFFFFFFF</color>
+    <color name="tab_dark_selected_text">#062A2A</color>
+
+    <color name="tab_background_color">@color/tab_light_background</color>
+    <color name="tab_container_bg">@color/tab_background_color</color>
+    <color name="tab_selected_indicator_color">@color/tab_light_selected_background</color>
+    <color name="tab_text_color">@color/tab_light_text</color>
+    <color name="tab_selected_text_color">@color/tab_light_selected_text</color>
+    <color name="tab_selected_text">@color/tab_selected_text_color</color>
+    <color name="button_background_color">#126060</color>
+    <color name="button_text_color">#FFFFFFFF</color>
+    <color name="result_seekbar_progress">#0A3535</color>
+    <string name="toolbar_title" translatable="false">Check Eyesight</string>
+    <color name="info_button_background">#C5E6E6</color>
+    <color name="info_button_icon">#126060</color>
+
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>
     <color name="purple_700">#FF3700B3</color>
@@ -32,6 +61,10 @@
     <color name="line_chart_color_1">#FFC107</color>
     <color name="line_chart_color_2">#36F4A2</color>
 
+    <color name="test_button_background">@color/button_background_color</color>
+    <color name="test_button_text">@color/button_text_color</color>
+    <color name="test_text_primary">#0A3535</color>
+
     <color name="white_to_night">#FFFFFFFF</color>
     <color name="night_to_white">#279494</color>
 
@@ -40,4 +73,5 @@
 
     <color name="pale_green">#B2DEE0</color>
 
+    <color name="bluetooth_device_row">#E9F5F5</color>
 </resources>

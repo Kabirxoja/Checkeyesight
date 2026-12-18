@@ -1,134 +1,200 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/only_light"
+    android:background="@color/only_night"
+    android:orientation="vertical"
+    android:padding="20dp"
     tools:context=".bluetoothconnect.WriteFragment">
 
-    <RelativeLayout
-        android:id="@+id/linear_variants"
+    <TextView
         android:layout_width="match_parent"
-        android:layout_height="400dp"
-        android:layout_centerInParent="true"
-        android:background="@drawable/bac_with_corner"
-        android:visibility="gone"
-        android:layout_margin="16dp"
-        >
+        android:layout_height="wrap_content"
+        android:text="@string/bluetooth_controller_device"
+        android:textColor="@color/white"
+        android:textSize="24sp"
+        android:textStyle="bold" />
 
+    <TextView
+        android:id="@+id/screen_hint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="@string/bluetooth_sender_hint"
+        android:textColor="@color/white"
+        android:textSize="15sp" />
 
-        <ImageButton
-            android:id="@+id/tv_option_four"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:layout_centerVertical="true"
-            android:layout_marginEnd="16dp"
-            android:layout_toStartOf="@id/centerView"
-            android:background="@drawable/letter_background"
-            android:scaleType="centerCrop"
-            android:padding="10dp"
-            android:src="@drawable/e_chart_left"
+    <ImageView
+        android:id="@+id/connection_image"
+        android:layout_width="match_parent"
+        android:layout_height="140dp"
+        android:layout_marginTop="20dp"
+        android:adjustViewBounds="true"
+        android:contentDescription="@string/bluetooth_connection_image_description"
+        android:scaleType="fitCenter"
+        android:src="@drawable/b_c" />
 
-            />
-
-        <View
-            android:id="@+id/centerView"
-            android:layout_width="100dp"
-            android:layout_height="100dp"
-            android:layout_centerInParent="true" />
-
-        <ImageButton
-
-            android:id="@+id/tv_option_three"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:layout_centerVertical="true"
-            android:layout_marginStart="16dp"
-            android:layout_toEndOf="@id/centerView"
-            android:background="@drawable/letter_background"
-            android:padding="10dp"
-            android:scaleType="centerCrop"
-            android:src="@drawable/e_chart_right"
-
-
-            />
-
-        <ImageButton
-            android:id="@+id/tv_option_two"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:layout_above="@id/centerView"
-            android:layout_centerHorizontal="true"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/letter_background"
-            android:padding="10dp"
-            android:scaleType="centerCrop"
-            android:src="@drawable/e_chart_up" />
-
-        <ImageButton
-            android:id="@+id/tv_option_one"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:layout_below="@id/centerView"
-            android:layout_centerHorizontal="true"
-            android:layout_marginTop="16dp"
-            android:background="@drawable/letter_background"
-            android:padding="10dp"
-            android:scaleType="centerCrop"
-            android:src="@drawable/e_chart_down" />
-
-
-    </RelativeLayout>
-
-    <RelativeLayout
+    <LinearLayout
         android:id="@+id/rl_find_devices"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_centerInParent="true"
-        android:layout_marginBottom="16dp"
-        android:visibility="visible">
-
-        <ListView
-            android:id="@+id/lv_devices"
-            android:layout_width="200dp"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/status"
-            android:layout_alignStart="@id/status"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginStart="30dp"
-            android:layout_marginTop="0dp"
-            android:layout_marginEnd="16dp"
-            android:layout_toStartOf="@+id/btn_list_devices"
-            android:background="@drawable/only_bottom_radius"
-            android:backgroundTint="#17297DFF"
-            android:paddingBottom="10dp"
-            android:scrollbars="none" />
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
 
         <TextView
             android:id="@+id/status"
             android:layout_width="match_parent"
-            android:layout_height="40dp"
-            android:layout_centerVertical="true"
-            android:layout_marginHorizontal="32dp"
-            android:background="@drawable/btn_background_unselected"
-            android:backgroundTint="@color/white"
-            android:gravity="center"
-            android:text="Status"
-            android:textSize="20sp" />
-
+            android:layout_height="wrap_content"
+            android:background="@drawable/bac_with_corner"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:padding="16dp"
+            android:text="@string/bluetooth_select_device"
+            android:textColor="@color/only_night"
+            android:textSize="15sp" />
 
         <Button
             android:id="@+id/btn_list_devices"
-            android:layout_width="wrap_content"
-            android:layout_height="48dp"
-            android:layout_below="@id/status"
-            android:layout_alignRight="@id/status"
-            android:layout_marginTop="16dp"
-            android:background="@drawable/btn_background_selected"
-            android:text="Devices"
-            android:textColor="@color/white" />
-    </RelativeLayout>
+            style="@style/Widget.App.Button.Icon"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="14dp"
+            android:drawableStart="@android:drawable/ic_menu_search"
+            android:drawableTint="@color/button_text_color"
+            android:text="@string/bluetooth_search_devices"
+            android:textColor="@color/button_text_color" />
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="10dp"
+            android:text="@string/bluetooth_devices"
+            android:textColor="@color/white"
+            android:textSize="19sp"
+            android:textStyle="bold" />
 
-</RelativeLayout>
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/bac_with_corner"
+            android:padding="8dp">
+
+            <ListView
+                android:id="@+id/lv_devices"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:divider="@android:color/transparent"
+                android:dividerHeight="8dp"
+                android:scrollbars="vertical" />
+
+            <TextView
+                android:id="@+id/empty_devices"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:padding="20dp"
+                android:text="@string/bluetooth_no_devices"
+                android:textColor="@color/only_night"
+                android:textSize="16sp" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/linear_variants"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="20dp"
+        android:layout_weight="1"
+        android:background="@drawable/bac_with_corner"
+        android:fillViewport="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/bluetooth_choose_direction"
+            android:textColor="@color/only_night"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="88dp"
+            android:layout_marginTop="28dp"
+            android:orientation="horizontal">
+            <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+            <ImageButton
+                android:id="@+id/tv_option_two"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/letter_background"
+                android:contentDescription="@string/bluetooth_direction_up"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/e_chart_up" />
+            <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="88dp"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+            <ImageButton
+                android:id="@+id/tv_option_four"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/letter_background"
+                android:contentDescription="@string/bluetooth_direction_left"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/e_chart_left" />
+            <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+            <ImageButton
+                android:id="@+id/tv_option_three"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/letter_background"
+                android:contentDescription="@string/bluetooth_direction_right"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/e_chart_right" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="88dp"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+            <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+            <ImageButton
+                android:id="@+id/tv_option_one"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/letter_background"
+                android:contentDescription="@string/bluetooth_direction_down"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/e_chart_down" />
+            <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+        </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

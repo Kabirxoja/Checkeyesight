@@ -1,13 +1,11 @@
 package uz.kabir.checkeyesight.visiontest
 
-import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.SeekBar
 import androidx.activity.OnBackPressedCallback
-import androidx.annotation.RequiresApi
 import androidx.fragment.app.Fragment
 import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
@@ -16,7 +14,7 @@ import uz.kabir.checkeyesight.databinding.FragmentResultScreenBinding
 import uz.kabir.checkeyesight.MainActivity
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.math.abs
+import kotlin.math.roundToInt
 
 
 class ResultScreenFragment : Fragment() {
@@ -51,7 +49,6 @@ class ResultScreenFragment : Fragment() {
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressedCallback)
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?,
@@ -68,37 +65,10 @@ class ResultScreenFragment : Fragment() {
         binding.rightResult.text = rightEyeResult.toString()
         binding.leftResult.text = leftEyeResult.toString()
 
-        val finalResult = (abs(leftEyeResult) + abs(rightEyeResult)) / 2
-
-        if (0.0F < finalResult && finalResult <= 0.09F) {
-            seekBarImageShow(0)
-        } else if (finalResult in 0.1F..0.15F) {
-            seekBarImageShow(1)
-        } else if (0.15F < finalResult && finalResult <= 0.25F) {
-            seekBarImageShow(2)
-        } else if (0.25F < finalResult && finalResult <= 0.35F) {
-            seekBarImageShow(3)
-        } else if (0.35F < finalResult && finalResult <= 0.45F) {
-            seekBarImageShow(4)
-        } else if (0.45F < finalResult && finalResult <= 0.55F) {
-            seekBarImageShow(5)
-        } else if (0.55F < finalResult && finalResult <= 0.65F) {
-            seekBarImageShow(6)
-        } else if (0.65F < finalResult && finalResult <= 0.75F) {
-            seekBarImageShow(7)
-        } else if (0.75F < finalResult && finalResult <= 0.85F) {
-            seekBarImageShow(8)
-        } else if (0.85F < finalResult && finalResult <= 0.95F) {
-            seekBarImageShow(9)
-        } else if (0.95F < finalResult && finalResult <= 1.05F) {
-            seekBarImageShow(10)
-        } else if (1.05F < finalResult && finalResult <= 1.15F) {
-            seekBarImageShow(11)
-        } else if (1.15F < finalResult && finalResult <= 1.25F) {
-            seekBarImageShow(12)
-        } else if (1.25F < finalResult && finalResult <= 1.35F) {
-            seekBarImageShow(13)
-        }
+        // The weaker eye is shown as a cautious summary; each eye remains visible above.
+        val finalResult = maxOf(leftEyeResult, rightEyeResult)
+        binding.screeningResult.text = getString(R.string.vision_screening_result, finalResult)
+        seekBarImageShow((finalResult * 10).roundToInt().coerceIn(0, imageIds.lastIndex))
 
 
         binding.toHistory.setOnClickListener{

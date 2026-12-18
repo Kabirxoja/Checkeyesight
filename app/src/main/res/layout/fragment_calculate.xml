@@ -56,7 +56,7 @@
         android:layout_above="@id/increase"
         android:layout_marginBottom="8dp"
         android:gravity="center"
-        android:text="LogMar"
+        android:text="@string/logmar"
         android:textColor="@color/white"
         android:layout_alignLeft="@id/text_result"
         android:layout_alignRight="@id/text_result"

@@ -2,24 +2,18 @@ package uz.kabir.checkeyesight.tablayout
 
 import android.content.res.Configuration
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.AdapterView
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
-import com.google.android.gms.ads.AdError
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.FullScreenContentCallback
-import com.google.android.gms.ads.LoadAdError
-import com.google.android.gms.ads.OnUserEarnedRewardListener
-import com.google.android.gms.ads.rewarded.RewardedAd
-import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import uz.kabir.checkeyesight.R
+import uz.kabir.checkeyesight.ads.AdManager
 import uz.kabir.checkeyesight.databinding.FragmentFirstTabBinding
 import uz.kabir.checkeyesight.home.HomeFragmentDirections
 
@@ -31,7 +25,8 @@ class FirstTabFragment : Fragment(), AdapterView.OnItemClickListener,
     private val binding get() = _binding!!
     private lateinit var recyclerAdapterTab1: RecyclerTab1
     private val navController by lazy(LazyThreadSafetyMode.NONE) { view?.findNavController() }
-    private var rewardedAdmob: RewardedAd? = null
+    private var currentNightMode = Configuration.UI_MODE_NIGHT_UNDEFINED
+    private var currentOrientation = Configuration.ORIENTATION_UNDEFINED
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -45,6 +40,8 @@ class FirstTabFragment : Fragment(), AdapterView.OnItemClickListener,
         super.onViewCreated(view, savedInstanceState)
 
         val orientation = resources.configuration
+        currentNightMode = orientation.uiMode and Configuration.UI_MODE_NIGHT_MASK
+        currentOrientation = orientation.orientation
         orientationScreenState(orientation)
 
         recyclerAdapterTab1 = RecyclerTab1()
@@ -66,55 +63,11 @@ class FirstTabFragment : Fragment(), AdapterView.OnItemClickListener,
         )
 
         recyclerAdapterTab1.setDataList(dataList)
+        AdManager.preload(requireContext())
     }
 
     override fun onClickedItem(position: Int) {
-
-        val bundle = Bundle()
-        bundle.putInt("position", position)
-
-        if (position == 0 || position == 1) {
-            if (rewardedAdmob != null){
-                showRewardAdmob {
-                    navController?.navigate(
-                        HomeFragmentDirections.actionHomeFragmentToChooseDistance(
-                            position
-                        )
-                    )
-                }
-            }
-            else
-                loadReward()
-        } else if (position == 2 || position == 3) {
-            navController?.navigate(
-                HomeFragmentDirections.actionHomeFragmentToChooseDistance(
-                    position
-                )
-            )
-        } else if (position == 4) {
-            if (rewardedAdmob != null){
-                showRewardAdmob {
-                    navController?.navigate(
-                        HomeFragmentDirections.actionHomeFragmentToChoosingConnectionFragment()
-                    )
-                }
-            }
-            else
-                loadReward()
-        } else if (position == 5) {
-            navController?.navigate(HomeFragmentDirections.actionHomeFragmentToColorBlindnessTest())
-        } else if (position == 6) {
-            navController?.navigate(HomeFragmentDirections.actionHomeFragmentToDuochromeTest())
-        } else if (position == 7) {
-            navController?.navigate(HomeFragmentDirections.actionHomeFragmentToLeftEyeTest())
-        } else if (position == 8) {
-            navController?.navigate(HomeFragmentDirections.actionHomeFragmentToAmslerGrid())
-        } else if (position == 9) {
-            navController?.navigate(HomeFragmentDirections.actionHomeFragmentToNearVisionTest())
-        } else if (position == 10) {
-            navController?.navigate(HomeFragmentDirections.actionHomeFragmentToContrastVisionTest())
-        }
-
+        openDestination(position)
     }
 
     override fun onClickedInfo(position: Int) {
@@ -194,35 +147,7 @@ class FirstTabFragment : Fragment(), AdapterView.OnItemClickListener,
             dialog.dismiss()
         }
         start.setOnClickListener {
-            val bundle = Bundle()
-            bundle.putInt("position", position)
-            if (position < 4) {
-                navController?.navigate(
-                    HomeFragmentDirections.actionHomeFragmentToChooseDistance(
-                        position
-                    )
-                )
-                dialog.dismiss()
-            } else if (position == 4) {
-                navController?.navigate(HomeFragmentDirections.actionHomeFragmentToChoosingConnectionFragment())
-                dialog.dismiss()
-            } else if (position == 5) {
-                navController?.navigate(HomeFragmentDirections.actionHomeFragmentToColorBlindnessTest())
-                dialog.dismiss()
-            } else if (position == 6) {
-                navController?.navigate(HomeFragmentDirections.actionHomeFragmentToDuochromeTest())
-                dialog.dismiss()
-            } else if (position == 7) {
-                navController?.navigate(HomeFragmentDirections.actionHomeFragmentToLeftEyeTest())
-                dialog.dismiss()
-            } else if (position == 8) {
-                navController?.navigate(HomeFragmentDirections.actionHomeFragmentToAmslerGrid())
-                dialog.dismiss()
-            } else if (position == 9) {
-                navController?.navigate(HomeFragmentDirections.actionHomeFragmentToNearVisionTest())
-                dialog.dismiss()
-            }
-
+            openDestination(position) { dialog.dismiss() }
         }
 
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
@@ -230,7 +155,30 @@ class FirstTabFragment : Fragment(), AdapterView.OnItemClickListener,
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        orientationScreenState(newConfig)
+        val recyclerView = _binding?.recyclerViewTab1
+        val layoutState = recyclerView?.layoutManager?.onSaveInstanceState()
+
+        if (newConfig.orientation != currentOrientation) {
+            currentOrientation = newConfig.orientation
+            orientationScreenState(newConfig)
+        }
+
+        val newNightMode = newConfig.uiMode and Configuration.UI_MODE_NIGHT_MASK
+        if (newNightMode != currentNightMode) {
+            currentNightMode = newNightMode
+            refreshListTheme(layoutState)
+        } else {
+            layoutState?.let { recyclerView?.layoutManager?.onRestoreInstanceState(it) }
+        }
+    }
+
+    private fun refreshListTheme(layoutState: android.os.Parcelable?) {
+        if (_binding == null || !::recyclerAdapterTab1.isInitialized) return
+        val recyclerView = binding.recyclerViewTab1
+        recyclerView.adapter = null
+        recyclerView.recycledViewPool.clear()
+        recyclerView.adapter = recyclerAdapterTab1
+        layoutState?.let { recyclerView.layoutManager?.onRestoreInstanceState(it) }
     }
 
     private fun orientationScreenState(newConfig: Configuration) {
@@ -244,70 +192,57 @@ class FirstTabFragment : Fragment(), AdapterView.OnItemClickListener,
 
     override fun onItemClick(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {}
 
+    private fun openDestination(position: Int, beforeNavigation: () -> Unit = {}) {
+        val navigate = {
+            beforeNavigation()
+            navigateToDestination(position)
+        }
 
-    private fun loadReward() {
-        val adRequest = AdRequest.Builder().build()
-        RewardedAd.load(
-            requireContext(),
-            "ca-app-pub-2308961496919002/3476656010",
-            adRequest,
-            object : RewardedAdLoadCallback() {
-                override fun onAdLoaded(ad: RewardedAd) {
-                    super.onAdLoaded(ad)
-                    rewardedAdmob = ad
-                    ad.fullScreenContentCallback = fullScreenContentCallbackAdmob()
-                }
-
-                override fun onAdFailedToLoad(loadError: LoadAdError) {
-                    super.onAdFailedToLoad(loadError)
-                    rewardedAdmob = null
-                }
-            })
-    }
-
-    fun fullScreenContentCallbackAdmob(): FullScreenContentCallback {
-        return object : FullScreenContentCallback() {
-            override fun onAdShowedFullScreenContent() {
-                super.onAdShowedFullScreenContent()
-            }
-
-            override fun onAdFailedToShowFullScreenContent(adError: AdError) {
-                super.onAdFailedToShowFullScreenContent(adError)
-                rewardedAdmob = null
-            }
-
-            override fun onAdDismissedFullScreenContent() {
-                super.onAdDismissedFullScreenContent()
-                rewardedAdmob = null
-            }
-
-            override fun onAdImpression() {
-                super.onAdImpression()
-            }
-
-            override fun onAdClicked() {
-                super.onAdClicked()
-            }
-
-
+        if (position in AD_REQUIRED_POSITIONS) {
+            navigateWithAd(navigate)
+        } else {
+            navigate()
         }
     }
 
-    fun showRewardAdmob(onReward: () -> Unit) {
-        var rewardAmount = -1
-        var rewardType = ""
-        rewardedAdmob?.show(requireActivity(), OnUserEarnedRewardListener { rewardItem ->
-            rewardAmount = rewardItem.amount
-            rewardType = rewardItem.type
-            Log.d("ADMOB_STATE", "User earned the reward. Amount:$rewardAmount Type:$rewardType")
-            onReward()
-        })
+    private fun navigateToDestination(position: Int) {
+        when (position) {
+            0, 1, 2, 3 -> navController?.navigate(
+                HomeFragmentDirections.actionHomeFragmentToChooseDistance(position)
+            )
+            4 -> navController?.navigate(
+                HomeFragmentDirections.actionHomeFragmentToChoosingConnectionFragment()
+            )
+            5 -> navController?.navigate(HomeFragmentDirections.actionHomeFragmentToColorBlindnessTest())
+            6 -> navController?.navigate(HomeFragmentDirections.actionHomeFragmentToDuochromeTest())
+            7 -> navController?.navigate(HomeFragmentDirections.actionHomeFragmentToLeftEyeTest())
+            8 -> navController?.navigate(HomeFragmentDirections.actionHomeFragmentToAmslerGrid())
+            9 -> navController?.navigate(HomeFragmentDirections.actionHomeFragmentToNearVisionTest())
+            10 -> navController?.navigate(HomeFragmentDirections.actionHomeFragmentToContrastVisionTest())
+        }
+    }
+
+
+    private fun navigateWithAd(navigate: () -> Unit) {
+        AdManager.showIfReady(
+            activity = requireActivity(),
+            onUnavailable = {
+                if (_binding != null) {
+                    Toast.makeText(requireContext(), R.string.ad_not_loaded, Toast.LENGTH_SHORT).show()
+                }
+            },
+            onContinue = navigate,
+        )
     }
 
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    private companion object {
+        val AD_REQUIRED_POSITIONS = setOf(0, 1, 4)
     }
 
 }

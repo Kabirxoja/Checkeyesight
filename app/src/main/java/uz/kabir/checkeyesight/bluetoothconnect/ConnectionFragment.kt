@@ -11,7 +11,6 @@ import android.os.Bundle
 import android.view.*
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
@@ -26,6 +25,7 @@ class ConnectionFragment : Fragment() {
     private val bluetoothAdapter by lazy {
         BluetoothAdapter.getDefaultAdapter()
     }
+    private var pendingDestination: Int? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -36,26 +36,34 @@ class ConnectionFragment : Fragment() {
     }
 
 
-    @RequiresApi(Build.VERSION_CODES.S)
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         checkBluetoothPermissions()
 
         binding.readBtn.setOnClickListener {
-            if (isBluetoothEnabled())
-                findNavController().navigate(R.id.action_choosingConnection_to_readFragment)
-            else
-                enableBluetooth()
+            openBluetoothRole(R.id.action_choosingConnection_to_readFragment)
         }
 
         binding.writeBtn.setOnClickListener {
-            if (isBluetoothEnabled())
-                findNavController().navigate(R.id.action_choosingConnection_to_writeFragment)
-            else
-                enableBluetooth()
+            openBluetoothRole(R.id.action_choosingConnection_to_writeFragment)
         }
 
+    }
+
+    private fun openBluetoothRole(destination: Int) {
+        pendingDestination = destination
+        when {
+            bluetoothAdapter == null -> Toast.makeText(context, R.string.bluetooth_not_supported, Toast.LENGTH_SHORT).show()
+            !hasBluetoothPermissions() -> checkBluetoothPermissions()
+            !isBluetoothEnabled() -> enableBluetooth()
+            else -> navigateToPendingDestination()
+        }
+    }
+
+    private fun navigateToPendingDestination() {
+        pendingDestination?.let(findNavController()::navigate)
+        pendingDestination = null
     }
 
     // Check if device supports Bluetooth and permissions are granted
@@ -64,10 +72,13 @@ class ConnectionFragment : Fragment() {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 bluetoothPermissionLauncher.launch(
                     arrayOf(
+                        Manifest.permission.BLUETOOTH_CONNECT,
                         Manifest.permission.BLUETOOTH_SCAN,
-                        Manifest.permission.BLUETOOTH_CONNECT
+                        Manifest.permission.BLUETOOTH_ADVERTISE,
                     )
                 )
+            } else {
+                bluetoothPermissionLauncher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION))
             }
         }
     }
@@ -76,8 +87,10 @@ class ConnectionFragment : Fragment() {
     private val bluetoothPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { permissions ->
             val granted = permissions.all { it.value }
-            if (!granted) {
-                Toast.makeText(context, "Bluetooth permission denied", Toast.LENGTH_SHORT).show()
+            if (granted) {
+                openBluetoothRole(pendingDestination ?: return@registerForActivityResult)
+            } else {
+                Toast.makeText(context, R.string.bluetooth_permission_denied, Toast.LENGTH_SHORT).show()
             }
         }
 
@@ -85,13 +98,22 @@ class ConnectionFragment : Fragment() {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             ContextCompat.checkSelfPermission(
                 requireContext(),
+                Manifest.permission.BLUETOOTH_CONNECT
+            ) == PackageManager.PERMISSION_GRANTED &&
+                    ContextCompat.checkSelfPermission(
+                requireContext(),
                 Manifest.permission.BLUETOOTH_SCAN
             ) == PackageManager.PERMISSION_GRANTED &&
                     ContextCompat.checkSelfPermission(
-                        requireContext(),
-                        Manifest.permission.BLUETOOTH_CONNECT
-                    ) == PackageManager.PERMISSION_GRANTED
-        } else true
+                requireContext(),
+                Manifest.permission.BLUETOOTH_ADVERTISE
+            ) == PackageManager.PERMISSION_GRANTED
+        } else {
+            ContextCompat.checkSelfPermission(
+                requireContext(),
+                Manifest.permission.ACCESS_FINE_LOCATION
+            ) == PackageManager.PERMISSION_GRANTED
+        }
     }
 
     // Check if Bluetooth is enabled
@@ -102,7 +124,7 @@ class ConnectionFragment : Fragment() {
     // Enable Bluetooth via system dialog
     private fun enableBluetooth() {
         if (bluetoothAdapter == null) {
-            Toast.makeText(context, "Bluetooth not supported", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, R.string.bluetooth_not_supported, Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -116,9 +138,9 @@ class ConnectionFragment : Fragment() {
     private val requestBluetoothLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == RESULT_OK) {
-                Toast.makeText(context, "Bluetooth enabled", Toast.LENGTH_SHORT).show()
+                navigateToPendingDestination()
             } else {
-                Toast.makeText(context, "Bluetooth not enabled", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, R.string.bluetooth_unavailable, Toast.LENGTH_SHORT).show()
             }
         }
 

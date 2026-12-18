@@ -1,73 +1,148 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".bluetoothconnect.ReadFragment"
-    tools:layout_editor_absoluteY="81dp"
+    android:background="@color/only_night"
+    android:orientation="vertical"
+    android:padding="20dp"
+    tools:context=".bluetoothconnect.ReadFragment">
 
-    >
-
-    <Button
-        android:id="@+id/btnListen"
-        android:layout_width="wrap_content"
-        android:layout_height="40dp"
-        android:layout_marginTop="20dp"
-        android:layout_marginBottom="8dp"
-        android:background="@drawable/btn_background_selected"
-        android:text="Listen"
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/bluetooth_screen_device"
         android:textColor="@color/white"
-        android:textStyle="bold"
-        android:layout_alignStart="@id/tvStatus"
-
-        />
-
-
-
+        android:textSize="24sp"
+        android:textStyle="bold" />
 
     <TextView
-        android:id="@+id/result_text"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_margin="8dp"
-        android:gravity="start"
-        android:textSize="14sp"
-        android:layout_below="@id/type_test"
-        android:layout_marginStart="16dp"
-        />
-
-
-    <TextView
-        android:id="@+id/tvStatus"
+        android:id="@+id/screen_hint"
         android:layout_width="match_parent"
-        android:layout_height="40dp"
-        android:background="@drawable/btn_background_unselected"
-        android:text="Status"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="@string/bluetooth_receiver_hint"
+        android:textColor="@color/white"
+        android:textSize="15sp" />
+
+    <LinearLayout
+        android:id="@+id/waiting_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/bac_with_corner"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <ImageView
+            android:id="@+id/connection_image"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/bluetooth_connection_image_description"
+            android:scaleType="fitCenter"
+            android:src="@drawable/b_c" />
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:text="@string/bluetooth_make_visible_status"
+            android:textColor="@color/only_night"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/btnListen"
+            style="@style/Widget.App.Button.Icon"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="16dp"
+            android:drawableStart="@android:drawable/ic_menu_view"
+            android:drawableTint="@color/button_text_color"
+            android:text="@string/bluetooth_make_visible"
+            android:textColor="@color/button_text_color" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/test_panel"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
         android:layout_marginTop="20dp"
-        android:layout_marginHorizontal="32dp"
-        android:gravity="center"
-        />
+        android:layout_weight="1"
+        android:background="@drawable/bac_with_corner"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:visibility="gone">
 
-    <TextView
-        android:id="@+id/type_test"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text=""
-        android:textColor="#363A43"
-        android:textSize="18sp"
-        android:layout_centerHorizontal="true"
-        android:layout_below="@id/tvStatus"
-        android:layout_marginHorizontal="32dp"
-        android:layout_marginTop="8dp"
-        />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
+            <TextView
+                android:id="@+id/type_test"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/only_night"
+                android:textSize="20sp"
+                android:textStyle="bold" />
 
-    <ImageView
-        android:id="@+id/iv_image_view"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_centerInParent="true" />
+            <TextView
+                android:id="@+id/question_progress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:textColor="@color/only_night"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
+        <ProgressBar
+            android:id="@+id/question_progress_bar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_marginTop="10dp"
+            android:max="100"
+            android:progress="0"
+            android:progressBackgroundTint="@color/light_and_dark"
+            android:progressTint="@color/only_night" />
 
-</RelativeLayout>
+        <TextView
+            android:id="@+id/result_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/only_night"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/test_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:textColor="@color/only_night"
+            android:textSize="16sp"
+            android:visibility="gone" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="12dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/iv_image_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:contentDescription="@string/bluetooth_test_symbol_description" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

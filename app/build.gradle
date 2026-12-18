@@ -1,9 +1,9 @@
 plugins {
-    id 'com.android.application'
-    id 'org.jetbrains.kotlin.android'
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.jetbrains.kotlin.android)
 
     //safe args
-    id 'androidx.navigation.safeargs.kotlin'
+    alias(libs.plugins.navigation.safeargs.kotlin)
 
     //kapt
     id 'kotlin-kapt'
@@ -11,14 +11,18 @@ plugins {
 
 android {
     namespace 'uz.kabir.checkeyesight'
-    compileSdk 35
+    compileSdk 37
+
+    androidResources {
+        generateLocaleConfig true
+    }
 
     defaultConfig {
         applicationId "uz.kabir.checkeyesight"
         minSdk 24
         targetSdk 35
-        versionCode 3
-        versionName "1.3"
+        versionCode 4
+        versionName "1.4"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -48,7 +52,7 @@ android {
         }
         dependencies {
             def nav_version = "2.5.3"
-            classpath "androidx.navigation:navigation-safe-args-gradle-plugin:$nav_version"
+            classpath libs.navigation.safe.args.gradle.plugin
         }
     }
 
@@ -56,46 +60,49 @@ android {
 }
 
 dependencies {
-    implementation 'androidx.core:core-ktx:1.8.0'
-    implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'com.google.android.material:material:1.5.0'
-    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
-    testImplementation 'junit:junit:4.13.2'
-    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    implementation libs.activity.ktx
+    implementation libs.core.ktx
+    implementation libs.core.splashscreen
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.constraintlayout
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
 
     // lottie
-    implementation 'com.airbnb.android:lottie:6.0.0'
+    implementation libs.lottie
 
     // nav_graph
     def nav_version = "2.5.3"
-    implementation "androidx.navigation:navigation-fragment-ktx:$nav_version"
-    implementation "androidx.navigation:navigation-ui-ktx:$nav_version"
+    implementation libs.navigation.fragment.ktx
+    implementation libs.navigation.ui.ktx
 
     //recycler
     def recycler_version = "1.2.1"
-    implementation "androidx.recyclerview:recyclerview:$recycler_version"
+    implementation libs.recyclerview
 
     // cardView
-    implementation 'androidx.cardview:cardview:1.0.0'
+    implementation libs.cardview
 
     // room
     def room_version = "2.6.1"
-    implementation "androidx.room:room-runtime:$room_version"
-    implementation "androidx.room:room-ktx:$room_version"
-    kapt "androidx.room:room-compiler:$room_version"
+    implementation libs.room.runtime
+    implementation libs.room.ktx
+    kapt libs.room.compiler
+    kapt "org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0"
 
     // lineChart
-    implementation "com.github.PhilJay:MPAndroidChart:v3.1.0"
+    implementation libs.mpandroidchart
 
     // update dependency
     def update_version = "2.1.0"
-    implementation "com.google.android.play:app-update:$update_version"
-    implementation "com.google.android.play:app-update-ktx:$update_version"
+    implementation libs.app.update
+    implementation libs.app.update.ktx
 
     // gson
-    implementation "com.google.code.gson:gson:2.10.1"
+    implementation libs.gson
 
     // admob
-    implementation "com.google.android.gms:play-services-ads:23.1.0"
+    implementation libs.play.services.ads
 }

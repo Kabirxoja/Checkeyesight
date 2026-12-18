@@ -1,463 +1,345 @@
 package uz.kabir.checkeyesight.bluetoothconnect
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothDevice
-import android.bluetooth.BluetoothServerSocket
 import android.bluetooth.BluetoothSocket
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
-import android.os.CountDownTimer
 import android.os.Handler
-import android.os.Message
-import android.util.Log
-import android.view.*
-import android.widget.*
+import android.os.Looper
+import android.view.Gravity
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.view.WindowManager
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.ImageView
+import android.widget.TextView
+import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import uz.kabir.checkeyesight.R
 import uz.kabir.checkeyesight.databinding.FragmentWriteBinding
 import java.io.IOException
-import java.io.InputStream
-import java.io.OutputStream
-import java.util.*
+import java.util.LinkedHashMap
+import java.util.UUID
 
-
+/** Controller device: connects to the screen device and sends one answer at a time. */
 class WriteFragment : Fragment() {
-
     private var _binding: FragmentWriteBinding? = null
     private val binding get() = _binding!!
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private val bluetoothAdapter: BluetoothAdapter? by lazy { BluetoothAdapter.getDefaultAdapter() }
+    private val devicesByAddress = LinkedHashMap<String, BluetoothDevice>()
+    private var connection: BluetoothMessageConnection? = null
+    private var connectingSocket: BluetoothSocket? = null
+    private var pendingPairDevice: BluetoothDevice? = null
+    private var receiverRegistered = false
 
-    //Reference variable for BluetoothAdapter object
-    lateinit var myBluetoothAdapter: BluetoothAdapter
+    private val discoveryReceiver = object : BroadcastReceiver() {
+        @Suppress("DEPRECATION")
+        override fun onReceive(context: Context, intent: Intent) {
+            when (intent.action) {
+                BluetoothDevice.ACTION_FOUND -> {
+                    val device = intent.getParcelableExtra<BluetoothDevice>(BluetoothDevice.EXTRA_DEVICE) ?: return
+                    devicesByAddress[device.address] = device
+                    updateDeviceList()
+                }
+                BluetoothDevice.ACTION_BOND_STATE_CHANGED -> {
+                    val device = intent.getParcelableExtra<BluetoothDevice>(BluetoothDevice.EXTRA_DEVICE) ?: return
+                    val state = intent.getIntExtra(BluetoothDevice.EXTRA_BOND_STATE, BluetoothDevice.BOND_NONE)
+                    if (device.address == pendingPairDevice?.address && state == BluetoothDevice.BOND_BONDED) {
+                        pendingPairDevice = null
+                        connectTo(device)
+                    }
+                }
+                BluetoothAdapter.ACTION_DISCOVERY_FINISHED -> {
+                    if (_binding != null && connection == null) binding.status.setText(R.string.bluetooth_select_device)
+                }
+            }
+        }
+    }
 
-    //Array for paired BT Devices
-    private var pairedDevicesArray = arrayOfNulls<BluetoothDevice>(50)
-
-    //Constants for the Handler
-    private val STATE_LISTENING = 1
-    private val STATE_CONNECTING = 2
-    private val STATE_CONNECTED = 3
-    private val STATE_CONNECTION_FAILED = 4
-    private val STATE_MESSAGE_RECEIVED = 5
-
-    //Constant for bluetooth enable request
-    private val REQUEST_ENABLE_BLUETOOTH = 1
-
-    //Constants for App Name and UUID
-    private val APP_NAME = "CheckEyesight"
-    private val MY_UUID = UUID.fromString("58e0a7d7-eebc-11d8-9669-0800200c9a66")
-
-    //Reference variable for SendReceive object
-    lateinit var sendReceive: SendReceive
-
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+        _binding = FragmentWriteBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-        binding.linearVariants.visibility = View.GONE
-
-        //Enable bluetooth if it is disabled
-        myBluetoothAdapter = BluetoothAdapter.getDefaultAdapter()
-        if (!myBluetoothAdapter.isEnabled) {
-            val intentBTEnable = Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)
-            startActivityForResult(intentBTEnable, REQUEST_ENABLE_BLUETOOTH)
-            binding.rlFindDevices.visibility = View.GONE
-        } else {
-            binding.rlFindDevices.visibility = View.VISIBLE
+        showDeviceSearch()
+        binding.lvDevices.emptyView = binding.emptyDevices
+        updateDeviceList()
+        setAnswerControls(false)
+        if (bluetoothAdapter?.isEnabled != true || !hasBluetoothPermissions()) {
+            binding.status.setText(R.string.bluetooth_unavailable)
+            binding.btnListDevices.isEnabled = false
         }
-
         implementListeners()
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?,
-    ): View? {
-        _binding = FragmentWriteBinding.inflate(inflater, container, false)
-        return  binding.root
-    }
-
-
-    //Function for implementing onClickListeners to different UI widgets
     @SuppressLint("MissingPermission")
     private fun implementListeners() {
-        //List Devices Button onClickListener
         binding.btnListDevices.setOnClickListener {
-            //On button click, we want to show list of all paired devices in the ListView
+            startDeviceDiscovery()
+        }
+        binding.lvDevices.setOnItemClickListener { _, _, position, _ ->
+            val device = devicesByAddress.values.elementAt(position)
+            if (device.bondState == BluetoothDevice.BOND_BONDED) connectTo(device) else pairThenConnect(device)
+        }
+        binding.tvOptionOne.setOnClickListener { sendAnswer("1", binding.tvOptionOne) }
+        binding.tvOptionTwo.setOnClickListener { sendAnswer("2", binding.tvOptionTwo) }
+        binding.tvOptionThree.setOnClickListener { sendAnswer("3", binding.tvOptionThree) }
+        binding.tvOptionFour.setOnClickListener { sendAnswer("4", binding.tvOptionFour) }
+    }
 
-            //Define a Set for already paired BT devices
-            val pairedDevicesSet: Set<BluetoothDevice> = myBluetoothAdapter.bondedDevices
+    @SuppressLint("MissingPermission")
+    private fun startDeviceDiscovery() {
+        if (!hasBluetoothPermissions()) return showPermissionError()
+        val adapter = bluetoothAdapter ?: return
+        if (!receiverRegistered) {
+            val filter = IntentFilter().apply {
+                addAction(BluetoothDevice.ACTION_FOUND)
+                addAction(BluetoothDevice.ACTION_BOND_STATE_CHANGED)
+                addAction(BluetoothAdapter.ACTION_DISCOVERY_FINISHED)
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                requireContext().registerReceiver(discoveryReceiver, filter, Context.RECEIVER_EXPORTED)
+            } else {
+                requireContext().registerReceiver(discoveryReceiver, filter)
+            }
+            receiverRegistered = true
+        }
+        devicesByAddress.clear()
+        adapter.bondedDevices.forEach { devicesByAddress[it.address] = it }
+        updateDeviceList()
+        binding.status.setText(R.string.bluetooth_searching)
+        adapter.cancelDiscovery()
+        if (!adapter.startDiscovery()) binding.status.setText(R.string.bluetooth_discovery_failed)
+    }
 
-            //Declare arrays for paired device names and paired devices
-            val pairedDeviceNamesArray = arrayOfNulls<String>(pairedDevicesSet.size)
-            //pairedDevicesArray = Array<BluetoothDevice>(pairedDevicesSet.size, null)
+    @SuppressLint("MissingPermission")
+    private fun updateDeviceList() {
+        if (_binding == null) return
+        binding.lvDevices.adapter = object : ArrayAdapter<BluetoothDevice>(
+            requireContext(), 0, devicesByAddress.values.toList()
+        ) {
+            override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+                val row = convertView ?: layoutInflater.inflate(R.layout.item_bluetooth_device, parent, false)
+                val device = getItem(position) ?: return row
+                row.findViewById<TextView>(R.id.device_name).text =
+                    device.name ?: getString(R.string.unknown_device)
+                row.findViewById<TextView>(R.id.device_address).text = device.address
+                row.findViewById<TextView>(R.id.device_state).setText(
+                    if (device.bondState == BluetoothDevice.BOND_BONDED) R.string.device_paired
+                    else R.string.tap_to_pair
+                )
+                return row
+            }
+        }
+    }
 
-            var index = 0
+    @SuppressLint("MissingPermission")
+    private fun pairThenConnect(device: BluetoothDevice) {
+        if (!hasBluetoothPermissions()) return showPermissionError()
+        pendingPairDevice = device
+        binding.status.text = getString(R.string.bluetooth_pairing, device.name ?: getString(R.string.unknown_device))
+        if (!device.createBond()) {
+            pendingPairDevice = null
+            binding.status.setText(R.string.bluetooth_pairing_failed)
+        }
+    }
 
-            //Get all the device names and devices in the respective arrays from the set
-            if (pairedDevicesSet.size > 0) {
-                for (device in pairedDevicesSet) {
-                    pairedDeviceNamesArray[index] = device.name
-                    pairedDevicesArray[index] = device
-                    index++
+    private fun sendAnswer(answer: String, selected: View) {
+        if (connection?.send(answer) != true) {
+            binding.status.setText(R.string.bluetooth_connection_lost)
+            return
+        }
+        clearBtnSelected()
+        selected.isSelected = true
+        // The screen device sends "ready" only after rendering the next symbol.
+        setAnswerControls(false)
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun connectTo(device: BluetoothDevice) {
+        if (!hasBluetoothPermissions()) return showPermissionError()
+        connection?.close()
+        binding.status.setText(R.string.bluetooth_listening)
+        binding.btnListDevices.isEnabled = false
+        Thread {
+            try {
+                bluetoothAdapter?.cancelDiscovery()
+                val socket = device.createRfcommSocketToServiceRecord(MY_UUID)
+                connectingSocket = socket
+                socket.connect()
+                connectingSocket = null
+                val newConnection = BluetoothMessageConnection(
+                    socket,
+                    onMessage = { message -> mainHandler.post { handleMessage(message) } },
+                    onDisconnected = { mainHandler.post { showDisconnected() } },
+                )
+                connection = newConnection
+                mainHandler.post { binding.status.setText(R.string.bluetooth_connected) }
+                newConnection.start()
+            } catch (_: IOException) {
+                mainHandler.post {
+                    if (_binding != null) {
+                        binding.status.setText(R.string.bluetooth_connection_failed)
+                        binding.btnListDevices.isEnabled = true
+                    }
                 }
             }
+        }.start()
+    }
 
-            //Define the arrayadapter for ListView
-            val arrayAdapter: ArrayAdapter<String> = ArrayAdapter<String>(
-                requireContext(),
-                android.R.layout.simple_list_item_1, pairedDeviceNamesArray
-            )
-
-            //Set the adapter to ListView
-            binding.lvDevices.adapter = arrayAdapter
+    private fun handleMessage(message: String) {
+        when {
+            message == "started" -> {
+                binding.rlFindDevices.visibility = View.GONE
+                binding.connectionImage.visibility = View.GONE
+                binding.screenHint.visibility = View.GONE
+                binding.linearVariants.visibility = View.VISIBLE
+                dialogScreen(Eye.LEFT)
+            }
+            message == "ready" -> {
+                clearBtnSelected()
+                setAnswerControls(true)
+            }
+            message == "finishing" -> dialogScreen(Eye.RIGHT)
+            message.startsWith("restart|") -> showResult(message.removePrefix("restart|"))
         }
+    }
 
-
-        //Action when Paired Devices in the ListView are clicked
-        binding.lvDevices.setOnItemClickListener { parent, view, position, id ->
-            val clientClass = ClientClass(pairedDevicesArray[position]!!)
-            clientClass.start()
-            binding.status.text = "Connecting"
+    private fun showResult(payload: String) {
+        val values = payload.split("|", limit = 2)
+        if (values.size != 2) {
+            binding.status.setText(R.string.bluetooth_connection_failed)
+            return
         }
-
-        // yozish
-
-//        btnSend1.setOnClickListener {
-//            var string = etWriteMsg1.text.toString()
-//            sendReceive.write(string.toByteArray())
-//        }
-
-        binding.tvOptionOne.setOnClickListener {
-            object : CountDownTimer(2000, 1000) {
-                override fun onTick(millisUntilFinished: Long) {
-                    binding.tvOptionOne.isSelected = true
-                    binding.tvOptionTwo.isSelected = false
-                    binding.tvOptionThree.isSelected = false
-                    binding.tvOptionFour.isSelected = false
-                    sendReceive.write("1".toByteArray())
-                }
-
-                override fun onFinish() {
-                    clearBtnSelected()
-                }
-
-            }.start()
-
-
+        val (rightEye, leftEye) = values
+        val dialogView = layoutInflater.inflate(R.layout.custom_dialog_result, null)
+        val dialog = AlertDialog.Builder(requireContext(), R.style.myFullscreenAlertDialogStyle)
+            .setView(dialogView).setCancelable(false).create()
+        dialogView.findViewById<TextView>(R.id.dialog_title).setText(R.string.result)
+        dialogView.findViewById<TextView>(R.id.info_title).apply {
+            gravity = Gravity.CENTER
+            text = "${getString(R.string.right_eye)}: $rightEye\n${getString(R.string.left_eye)}: $leftEye"
         }
-        binding.tvOptionTwo.setOnClickListener {
-
-            object : CountDownTimer(1000, 1000) {
-                override fun onTick(millisUntilFinished: Long) {
-                    binding.tvOptionOne.isSelected = false
-                    binding.tvOptionTwo.isSelected = true
-                    binding.tvOptionThree.isSelected = false
-                    binding.tvOptionFour.isSelected = false
-                    sendReceive.write("2".toByteArray())
-                }
-
-                override fun onFinish() {
-                    clearBtnSelected()
-                }
-
-            }.start()
-
-
+        dialogView.findViewById<Button>(R.id.dialog_cancel_button).setOnClickListener {
+            connection?.send("no")
+            dialog.dismiss()
+            findNavController().navigate(R.id.homeFragment)
         }
-        binding.tvOptionThree.setOnClickListener {
-
-            object : CountDownTimer(1000, 1000) {
-                override fun onTick(millisUntilFinished: Long) {
-                    binding.tvOptionOne.isSelected = false
-                    binding.tvOptionTwo.isSelected = false
-                    binding.tvOptionThree.isSelected = true
-                    binding.tvOptionFour.isSelected = false
-                    sendReceive.write("3".toByteArray())
-                }
-
-                override fun onFinish() {
-                    clearBtnSelected()
-                }
-
-            }.start()
-
-
+        dialogView.findViewById<Button>(R.id.dialog_start_button).setOnClickListener {
+            connection?.send("yes")
+            dialog.dismiss()
+            dialogScreen(Eye.LEFT)
+            setAnswerControls(true)
         }
-        binding.tvOptionFour.setOnClickListener {
+        dialog.show()
+        dialog.window?.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT)
+    }
 
-            object : CountDownTimer(1000, 1000) {
-                override fun onTick(millisUntilFinished: Long) {
-                    binding.tvOptionOne.isSelected = false
-                    binding.tvOptionTwo.isSelected = false
-                    binding.tvOptionThree.isSelected = false
-                    binding.tvOptionFour.isSelected = true
-                    sendReceive.write("4".toByteArray())
-                }
-
-                override fun onFinish() {
-                    clearBtnSelected()
-                }
-
-            }.start()
-
-
+    private fun dialogScreen(eye: Eye) {
+        val dialogView = layoutInflater.inflate(R.layout.custom_dialog_bluetooth, null)
+        val dialog = AlertDialog.Builder(requireContext(), R.style.myFullscreenAlertDialogStyle)
+            .setView(dialogView).setCancelable(false).create()
+        val title = dialogView.findViewById<TextView>(R.id.text)
+        val image = dialogView.findViewById<ImageView>(R.id.left_right_image_bluetooth)
+        if (eye == Eye.RIGHT) {
+            image.setImageResource(R.drawable.vp_close_left_eye)
+            title.setText(R.string.close_left_eye)
+        } else {
+            image.setImageResource(R.drawable.vp_close_right_eye)
+            title.setText(R.string.close_right_eye)
         }
+        dialogView.findViewById<Button>(R.id.button_continue).setOnClickListener {
+            if (eye == Eye.RIGHT) {
+                connection?.send("yesNext")
+            }
+            // Both the first-eye and second-eye instruction dialogs gate input.
+            // Once the operator acknowledges the instruction, answers may be sent.
+            setAnswerControls(true)
+            dialog.dismiss()
+        }
+        dialog.show()
+        dialog.window?.setGravity(Gravity.CENTER_VERTICAL)
+        dialog.window?.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT)
+    }
 
-
+    private fun setAnswerControls(enabled: Boolean) {
+        if (_binding == null) return
+        listOf(binding.tvOptionOne, binding.tvOptionTwo, binding.tvOptionThree, binding.tvOptionFour)
+            .forEach {
+                it.isEnabled = enabled
+                it.alpha = if (enabled) 1f else 0.5f
+            }
     }
 
     private fun clearBtnSelected() {
-
+        if (_binding == null) return
         binding.tvOptionOne.isSelected = false
         binding.tvOptionTwo.isSelected = false
         binding.tvOptionThree.isSelected = false
         binding.tvOptionFour.isSelected = false
     }
 
-    /*Create Handler for the status. This handler will listen the message from another thread and
-    change the text of the Status TextView*/
-    @SuppressLint("MissingInflatedId")
-    var handler = Handler(Handler.Callback { msg ->
-        val b = _binding?:return@Callback true
-        when (msg.what) {
-            STATE_LISTENING -> b.status.text = "Listening"
-            STATE_CONNECTING -> b.status.text = "Connecting"
-            STATE_CONNECTED -> b.status.text = "Connected"
-            STATE_CONNECTION_FAILED -> b.status.text = "Connection Failed"
-            STATE_MESSAGE_RECEIVED -> {
-                val readBuff1 = msg.obj as ByteArray
-
-                val tempMsg1 = String(readBuff1, 0, msg.arg1)
-
-                val endSub = tempMsg1.substring(0, 7)
-                val endOfWords = tempMsg1.substring(7, tempMsg1.length)
-
-
-                if (endSub == "restart") {
-                    val builder = AlertDialog.Builder(context, R.style.myFullscreenAlertDialogStyle)
-                    val dialogView: View =
-                        layoutInflater.inflate(R.layout.custom_dialog_result, null)
-                    builder.setView(dialogView)
-
-                    val cancel = dialogView.findViewById<Button>(R.id.dialog_cancel_button)
-                    val start = dialogView.findViewById<Button>(R.id.dialog_start_button)
-
-                    val dialogTitle = dialogView.findViewById<TextView>(R.id.dialog_title)
-                    val infoTitle = dialogView.findViewById<TextView>(R.id.info_title)
-                    infoTitle.gravity = Gravity.CENTER
-
-                    val leftEye = endOfWords.split("/").get(0).toString()
-                    val rightEye = endOfWords.split("/").get(1).toString()
-
-                    infoTitle.text =
-                                "${resources.getString(R.string.left_eye)}: $leftEye\n" +
-                                "${resources.getString(R.string.left_eye)}: $rightEye"
-
-
-                    dialogTitle.text = resources.getString(R.string.result)
-                    val dialog = builder.create()
-                    dialog.window?.setLayout(
-                        WindowManager.LayoutParams.MATCH_PARENT,
-                        WindowManager.LayoutParams.MATCH_PARENT
-                    )
-                    dialog.setCancelable(false)
-                    dialog.show()
-
-                    cancel.setOnClickListener {
-                        sendReceive.write("no".toByteArray())
-                        findNavController().navigate(R.id.homeFragment)
-                        dialog.dismiss()
-                    }
-                    start.setOnClickListener {
-                        dialog.dismiss()
-                        sendReceive.write("yes".toByteArray())
-                        dialogScreen("left")
-                    }
-                }
-                if (tempMsg1 == "finishing") {
-                    dialogScreen("right")
-                }
-                if (tempMsg1 == "started") {
-                    dialogScreen("left")
-                    b.rlFindDevices.visibility = View.GONE
-                    b.linearVariants.visibility = View.VISIBLE
-                }
-
-            }
-        }
-        true
-    })
-
-    //Thread for the Server
-    @SuppressLint("MissingPermission")
-    inner class ServerClass : Thread() {
-        //Reference variable for BluetoothServerSocket object
-        private lateinit var bluetoothServerSocket: BluetoothServerSocket
-
-        init {
-            try {
-                //Initialisation of BluetoothServerSocket object
-                bluetoothServerSocket =
-                    myBluetoothAdapter.listenUsingRfcommWithServiceRecord(APP_NAME, MY_UUID)
-            } catch (e: IOException) {
-                e.printStackTrace()
-            }
-        }
-
-        override fun run() {
-            var bluetoothSocket: BluetoothSocket? = null
-            while (bluetoothSocket == null) {
-                try {
-                    val message = Message.obtain()
-                    message.what = STATE_CONNECTING
-                    handler.sendMessage(message)
-
-                    //Listen for the connection
-                    bluetoothSocket = bluetoothServerSocket.accept()
-                } catch (e: IOException) {
-                    e.printStackTrace()
-                    val message = Message.obtain()
-                    message.what = STATE_CONNECTION_FAILED
-                    handler.sendMessage(message)
-                    break
-                }
-                /*If the connection is established, we will get a socket which will be used to
-                send and receive the messages*/
-                if (bluetoothSocket != null) {
-                    val message = Message.obtain()
-                    message.what = STATE_CONNECTED
-                    handler.sendMessage(message)
-                    //Do something for Send/Receive
-                    sendReceive = SendReceive(bluetoothSocket)
-                    sendReceive.start()
-                    break
-                }
-            }
+    private fun showDisconnected() {
+        if (_binding != null) {
+            binding.status.setText(R.string.bluetooth_connection_lost)
+            setAnswerControls(false)
+            binding.btnListDevices.isEnabled = true
+            showDeviceSearch()
         }
     }
 
-    //Thread for the client
-    @SuppressLint("MissingPermission")
-    inner class ClientClass(device: BluetoothDevice) : Thread() {
-        private lateinit var bluetoothSocket: BluetoothSocket
-        private var bluetoothDevice: BluetoothDevice = device
-
-        init {
-            try {
-                bluetoothSocket = bluetoothDevice.createRfcommSocketToServiceRecord(MY_UUID)
-            } catch (e: IOException) {
-                e.printStackTrace()
-            }
-        }
-
-        @SuppressLint("MissingPermission")
-        override fun run() {
-            try {
-                bluetoothSocket.connect()
-                val message = Message.obtain()
-                message.what = STATE_CONNECTED
-                handler.sendMessage(message)
-
-                //Do something for Send/Receive
-                sendReceive = SendReceive(bluetoothSocket)
-                sendReceive.start()
-            } catch (e: IOException) {
-                e.printStackTrace()
-                val message = Message.obtain()
-                message.what = STATE_CONNECTION_FAILED
-                handler.sendMessage(message)
-            }
-        }
+    private fun showDeviceSearch() {
+        binding.connectionImage.visibility = View.VISIBLE
+        binding.screenHint.visibility = View.VISIBLE
+        binding.rlFindDevices.visibility = View.VISIBLE
+        binding.linearVariants.visibility = View.GONE
     }
 
-    //Thread for sending and receiving messages
-    inner class SendReceive(socket: BluetoothSocket) : Thread() {
-        private var bluetoothSocket: BluetoothSocket
-        private var inputStream: InputStream
-        private var outputStream: OutputStream
-
-        init {
-            bluetoothSocket = socket
-            var tempIn: InputStream? = null
-            var tempOut: OutputStream? = null
-            try {
-                tempIn = bluetoothSocket.inputStream
-                tempOut = bluetoothSocket.outputStream
-            } catch (e: IOException) {
-                e.printStackTrace()
-            }
-            inputStream = tempIn!!
-            outputStream = tempOut!!
-        }
-
-        override fun run() {
-            val buffer = ByteArray(1024)
-            var bytes: Int
-            while (true) {
-                try {
-                    bytes = inputStream.read(buffer)
-                    handler.obtainMessage(STATE_MESSAGE_RECEIVED, bytes, -1, buffer)
-                        .sendToTarget()
-                } catch (e: IOException) {
-                    e.printStackTrace()
-                }
-            }
-        }
-
-        fun write(bytes: ByteArray) {
-            try {
-                outputStream.write(bytes)
-            } catch (e: IOException) {
-                e.printStackTrace()
-            }
-        }
+    private fun hasBluetoothPermissions() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED &&
+            ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.BLUETOOTH_SCAN) == PackageManager.PERMISSION_GRANTED
+    } else {
+        ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
     }
 
-    private fun dialogScreen(eye: String) {
-
-        val builder = AlertDialog.Builder(context, R.style.myFullscreenAlertDialogStyle)
-        val dialogView: View = layoutInflater.inflate(R.layout.custom_dialog_bluetooth, null)
-
-        builder.setView(dialogView)
-        val next = dialogView.findViewById<Button>(R.id.button_continue)
-        val image = dialogView.findViewById<ImageView>(R.id.left_right_image_bluetooth)
-
-        val dialogTitle = dialogView.findViewById<TextView>(R.id.text)
-
-        if (eye == "right") {
-            image.setImageResource(R.drawable.vp_close_left_eye)
-            dialogTitle.text = getString(R.string.close_left_eye)
-        } else {
-            image.setImageResource(R.drawable.vp_close_right_eye)
-            dialogTitle.text = getString(R.string.close_right_eye)
-        }
-
-
-        val dialog = builder.create()
-        dialog.window?.setGravity(Gravity.CENTER_VERTICAL)
-        dialog.window?.setLayout(
-            WindowManager.LayoutParams.MATCH_PARENT,
-            WindowManager.LayoutParams.MATCH_PARENT
-        )
-        dialog.setCancelable(false)
-        dialog.show()
-        next.setOnClickListener {
-            if (eye == "right") {
-                sendReceive.write("yesNext".toByteArray())
-                dialog.dismiss()
-            } else {
-                dialog.dismiss()
-
-            }
-        }
+    private fun showPermissionError() {
+        Toast.makeText(requireContext(), R.string.bluetooth_permission_required, Toast.LENGTH_SHORT).show()
     }
 
     override fun onDestroyView() {
-        super.onDestroyView()
+        bluetoothAdapter?.cancelDiscovery()
+        if (receiverRegistered) {
+            runCatching { requireContext().unregisterReceiver(discoveryReceiver) }
+            receiverRegistered = false
+        }
+        connectingSocket?.runCatching { close() }
+        connectingSocket = null
+        connection?.close()
+        connection = null
+        mainHandler.removeCallbacksAndMessages(null)
         _binding = null
+        super.onDestroyView()
     }
 
+    private enum class Eye { LEFT, RIGHT }
+
+    private companion object {
+        val MY_UUID: UUID = UUID.fromString("58e0a7d7-eebc-11d8-9669-0800200c9a66")
+    }
 }

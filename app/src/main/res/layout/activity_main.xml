@@ -1,48 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.appcompat.widget.LinearLayoutCompat
+<androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main_activity"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/surface_color"
     android:theme="@style/Theme.CheckEyesight"
     tools:context=".MainActivity">
 
 
     <androidx.drawerlayout.widget.DrawerLayout
+        app:statusBarBackground="?attr/colorSurface"
         android:id="@+id/drawer_layout"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:background="@color/surface_color"
+        android:fitsSystemWindows="true">
 
-        <fragment
-            android:id="@+id/fragment"
-            android:name="androidx.navigation.fragment.NavHostFragment"
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            app:defaultNavHost="true"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.5"
-            app:navGraph="@navigation/my_navgraph"
+            android:layout_height="match_parent">
 
+    <com.google.android.material.appbar.AppBarLayout
+        android:stateListAnimator="@null"
+        android:translationZ="0dp"
+        app:liftOnScroll="false"
+                android:id="@+id/app_bar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fitsSystemWindows="true"
+                android:background="@color/surface_color"
+                android:elevation="0dp">
 
-            >
+        <com.google.android.material.appbar.MaterialToolbar
+            android:stateListAnimator="@null"
+            android:translationZ="0dp"
+                    android:id="@+id/toolbar"
+                    android:layout_width="match_parent"
+                    android:layout_height="?attr/actionBarSize"
+                    android:background="@color/surface_color"
+                    android:elevation="0dp"
+                    app:contentInsetStartWithNavigation="0dp"
+                    app:titleMarginStart="4dp"
+                    app:titleTextColor="@color/on_surface_color" />
+            </com.google.android.material.appbar.AppBarLayout>
 
-        </fragment>
+            <androidx.fragment.app.FragmentContainerView
+                android:id="@+id/fragment"
+                android:name="androidx.navigation.fragment.NavHostFragment"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:defaultNavHost="true"
+                app:layout_behavior="@string/appbar_scrolling_view_behavior"
+                app:navGraph="@navigation/my_navgraph" />
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
         <com.google.android.material.navigation.NavigationView
+            android:fitsSystemWindows="true"
             android:id="@+id/navigationView"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_gravity="start"
-            android:background="@color/white_to_night"
-            android:fitsSystemWindows="true"
-            app:itemIconTint="@color/dark_and_light"
-            app:itemTextColor="@color/night_to_white"
+            android:background="@color/surface_color"
+            app:itemIconTint="@color/primary_color"
+            app:itemTextColor="@color/on_surface_color"
             app:itemVerticalPadding="0dp"
             app:menu="@menu/drawer_menu"
 
@@ -58,4 +81,4 @@
             </LinearLayout>
         </com.google.android.material.navigation.NavigationView>
     </androidx.drawerlayout.widget.DrawerLayout>
-</androidx.appcompat.widget.LinearLayoutCompat>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

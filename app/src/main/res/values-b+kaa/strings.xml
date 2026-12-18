@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Check Eyesight</string>
+    <string name="check_eyesight">Kóz kóriwin tekseriw</string>
+    <string name="title_home">Kóz kóriwin tekseriw</string>
+    <string name="left_eye_test_title">Shep kóz testi</string>
+    <string name="near_vision_test_title">Jaqınnan kóriw testi</string>
+    <string name="daltonism_test_title">Daltonizm testi</string>
+    <string name="ad_not_loaded">Keshiriń, reklama ashılǵannan keyin kiriw múmkin.</string>
 
     <string name="hello_blank_fragment">Hello blank fragment</string>
 
@@ -55,7 +61,7 @@
     <string name="correct_height">Tuwrı biyiklikte maslaw </string>
     <string name="height_device">Qurılmanı nawqastıń kózi dárejesinde ustap turǵanıńızǵa isenim payda etiń</string>
     <string name="stay_distance">Belgilegen aralıq tutıp turıw </string>
-    <string name="check_distance">Make sure you are holding the device at the distance you selected earlier.</string>
+    <string name="check_distance">Qurılmanı aldın tańlaǵan aralıǵıńızda uslap turǵanıńızǵa isenim payda etiń.</string>
 
     <string name="close_left_eye">Shep kózińizdi yoping</string>
     <string name="close_right_eye">Oń kózińizdi yoping</string>
@@ -85,7 +91,7 @@
     <string name="exercise_snake_trail">Ilon izi</string>
     <string name="exercise_blink_fast">Hár eki sekundta kózińizdi yuming</string>
     <string name="exercise_blink">Kózińizdi 2 sekund dawamında yoping, keyin 5 sekund oching</string>
-    <string name="exercise_palming">Palming</string>
+    <string name="exercise_palming">Alqan shınıǵıwı</string>
     <string name="exercise_head_spinning">Kózlerińizdi bir noqatqa qaratıp, basıńızdı shepke ońǵa búriń</string>
     <string name="exercise_focus_nose">Murındıń uchiga qarang</string>
     <string name="exercise_massage_eyebrows">Qaslardı massajlaw</string>
@@ -182,7 +188,7 @@
     <string name="share">Jalǵawısh</string>
     <string name="rate_us">Bahalaw</string>
     <string name="information">information</string>
-    <string name="feedback">Feedback</string>
+    <string name="feedback">Pikir bildiriw</string>
     <string name="exit">Chiqish</string>
     <string name="france">Fransuzcha</string>
     <string name="indonesia">Malaysha</string>
@@ -242,4 +248,19 @@
 
     <string name="alarm_title">Kóz shınıǵıwların orınlaw waqtı keldi!</string>
 
+    <string name="bluetooth_screen_device">Ekran qurılması</string><string name="bluetooth_controller_device">Basqarıw qurılması</string><string name="bluetooth_listen">Tıńlaw</string><string name="status">Jaǵday</string><string name="bluetooth_devices">Qurılmalar</string><string name="bluetooth_unavailable">Bluetooth qol jetimsiz</string><string name="bluetooth_visible">Jaǵındagı qurılmalarǵa kórinedi — Tıńlawdı basıń</string><string name="bluetooth_not_discoverable">Qurılma kórinbeydi — jiberiwshi onı taba almaydı</string><string name="bluetooth_permission_required">Bluetooth ruxsatı kerek</string><string name="bluetooth_listening">Tıńlanbaqta</string><string name="bluetooth_connected">Ulandı</string><string name="bluetooth_connection_failed">Ulanıw ámelge aspadı</string><string name="bluetooth_connection_lost">Ulanıs úzildi</string><string name="bluetooth_select_device">Qurılmanı tańlań</string><string name="bluetooth_searching">Jaǵındagı qurılmalar izlenbekte…</string><string name="bluetooth_discovery_failed">Izlewdi baslap bolmadı</string><string name="bluetooth_pairing">%1$s menen baylanısıp atır…</string><string name="bluetooth_pairing_failed">Baylanıstı baslap bolmadı</string><string name="bluetooth_not_supported">Bluetooth qollap-quwatlanbaydı</string><string name="bluetooth_permission_denied">Bluetooth ruxsatı biykar etildi</string><string name="unknown_device">Belgisiz qurılma</string><string name="device_paired">Baylanısqan</string><string name="tap_to_pair">Baylanıstırıw ushın basıń</string><string name="save_time">Waqıttı saqlaw</string><string name="content_description_add">Qosıw</string><string name="dialog_title">Sarlawha</string>
+    <string name="error_generic">Qátelik</string><string name="update_failed">Jańalaw ámelge aspadı!</string><string name="update_successful">Sáti menen jańalandı!</string><string name="share_via">Arqalı bólistiriw</string><string name="bluetooth_test_measurement">LogMAR: %1$s\nÓlshemi: %2$s mm\nAralıq: 4 m</string><string name="vision_test_measurement">LogMAR: %1$s\nSúwret ólshemi: %2$s\nAralıq: %3$s</string><string name="alarm_preview">Jek, 20:00</string>
+    <string name="vision_screening_result">Kóriw dárejeńizdiń shamalı nátiyjesi: LogMAR %1$.1f</string>
+    <string name="vision_screening_notice">Bul nátiyje tek skrining ushın.\nAnıq medicina juwmaǵı ushın oftalmologqa múrájat etiń.</string>
+    <string name="bluetooth_receiver_hint">Kóz testi belgilerin usı qurılmada kórsetiń. Basqarıw qurılması oǵan ulanadı.</string>
+    <string name="bluetooth_sender_hint">Ekran qurılmasın izlep, dizimnen tańlań.</string>
+    <string name="bluetooth_no_devices">Tabılǵan qurılmalar usı jerde kórinedi.</string>
+    <string name="bluetooth_choose_direction">E belgisi baǵıtın tańlań</string>
+    <string name="bluetooth_direction_up">Joqarı</string>
+    <string name="bluetooth_direction_right">Ońǵa</string>
+    <string name="bluetooth_direction_down">Tómen</string>
+    <string name="bluetooth_direction_left">Shepke</string>
+    <string name="bluetooth_question_progress">%1$d / %2$d-soraw</string>
+    <string name="bluetooth_waiting_other_eye">Shep kóz testi tamamlandı. Basqarıw qurılmasındaǵı kórsetpege ámel etiń.</string>
+    <string name="bluetooth_test_finished">Test tamamlandı. Nátiyjeni basqarıw qurılmasında kóriń.</string>
 </resources>

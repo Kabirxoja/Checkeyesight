@@ -42,7 +42,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="2"
                 android:gravity="center"
-                android:text="LogMar"
+                android:text="@string/logmar"
                 android:textSize="14sp"
                 android:textColor="@color/white"
                 />
@@ -52,7 +52,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="2"
                 android:gravity="center"
-                android:text="Snellen"
+                android:text="@string/snellen"
                 android:textColor="@color/white"
                 android:textSize="14sp"
 

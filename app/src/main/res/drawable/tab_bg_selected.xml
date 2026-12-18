@@ -8,6 +8,6 @@
         android:left="0dp"
         android:right="0dp"
         android:top="0dp" />
-    <solid android:color="@color/night_to_white" />
+    <solid android:color="@color/tab_selected_indicator_color" />
     <size android:height="20dp" />
 </shape>

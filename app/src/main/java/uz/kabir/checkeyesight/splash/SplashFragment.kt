@@ -15,6 +15,7 @@ import androidx.navigation.fragment.findNavController
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import uz.kabir.checkeyesight.R
+import uz.kabir.checkeyesight.ads.AdManager
 import uz.kabir.checkeyesight.databinding.FragmentSplashBinding
 
 class SplashFragment : Fragment() {
@@ -33,6 +34,7 @@ class SplashFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        AdManager.preload(requireContext())
 
 
         viewLifecycleOwner.lifecycleScope.launch {

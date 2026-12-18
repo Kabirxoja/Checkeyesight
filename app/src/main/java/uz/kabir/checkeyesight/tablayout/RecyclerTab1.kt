@@ -48,13 +48,13 @@ class RecyclerTab1() : RecyclerView.Adapter<RecyclerTab1.ViewHolder>() {
         holder.itemView.setOnClickListener {
             val currentPosition = holder.bindingAdapterPosition
             if (currentPosition != RecyclerView.NO_POSITION) {
-                listenerTabFirst?.onClickedItem(position)
+                listenerTabFirst?.onClickedItem(currentPosition)
             }
         }
         holder.info.setOnClickListener {
             val currentPosition = holder.bindingAdapterPosition
             if (currentPosition!=RecyclerView.NO_POSITION)
-            listenerTabFirst?.onClickedInfo(position)
+            listenerTabFirst?.onClickedInfo(currentPosition)
         }
         if(data.ads)
             holder.adsImage.visibility = View.VISIBLE
