@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.AdapterView
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.navigation.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
@@ -20,6 +21,8 @@ class SecondTabFragment : Fragment(), AdapterView.OnItemClickListener, RecyclerT
     private val binding get() = _binding!!
     private lateinit var recylerAdapterTab2: RecyclerTab2
     private val navController by lazy(LazyThreadSafetyMode.NONE) { view?.findNavController() }
+    private var currentNightMode = Configuration.UI_MODE_NIGHT_UNDEFINED
+    private var currentOrientation = Configuration.ORIENTATION_UNDEFINED
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -33,7 +36,10 @@ class SecondTabFragment : Fragment(), AdapterView.OnItemClickListener, RecyclerT
         super.onViewCreated(view, savedInstanceState)
 
         val orientation = resources.configuration
+        currentNightMode = orientation.uiMode and Configuration.UI_MODE_NIGHT_MASK
+        currentOrientation = orientation.orientation
         orientationScreenState(orientation)
+        applyThemeResources()
 
         recylerAdapterTab2 = RecyclerTab2(requireContext())
         binding.recyclerViewTab2.adapter = recylerAdapterTab2
@@ -91,7 +97,38 @@ class SecondTabFragment : Fragment(), AdapterView.OnItemClickListener, RecyclerT
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        orientationScreenState(newConfig)
+        val recyclerView = _binding?.recyclerViewTab2
+        val layoutState = recyclerView?.layoutManager?.onSaveInstanceState()
+
+        if (newConfig.orientation != currentOrientation) {
+            currentOrientation = newConfig.orientation
+            orientationScreenState(newConfig)
+        }
+
+        val newNightMode = newConfig.uiMode and Configuration.UI_MODE_NIGHT_MASK
+        if (newNightMode != currentNightMode) {
+            currentNightMode = newNightMode
+            applyThemeResources()
+            refreshListTheme(layoutState)
+        } else {
+            layoutState?.let { recyclerView?.layoutManager?.onRestoreInstanceState(it) }
+        }
+    }
+
+    private fun refreshListTheme(layoutState: android.os.Parcelable?) {
+        if (_binding == null || !::recylerAdapterTab2.isInitialized) return
+        val recyclerView = binding.recyclerViewTab2
+        recyclerView.adapter = null
+        recyclerView.recycledViewPool.clear()
+        recyclerView.adapter = recylerAdapterTab2
+        layoutState?.let { recyclerView.layoutManager?.onRestoreInstanceState(it) }
+    }
+
+    private fun applyThemeResources() {
+        val currentBinding = _binding ?: return
+        val surfaceColor = ContextCompat.getColor(requireContext(), R.color.surface_color)
+        currentBinding.root.setBackgroundColor(surfaceColor)
+        currentBinding.recyclerViewTab2.setBackgroundColor(surfaceColor)
     }
 
     private fun orientationScreenState(newConfig: Configuration) {

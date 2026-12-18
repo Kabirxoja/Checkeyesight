@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Check Eyesight</string>
+    <string name="check_eyesight">Ko\'rish qobiliyatini tekshirish</string>
+    <string name="title_home">Ko\'rish qobiliyatini tekshirish</string>
+    <string name="left_eye_test_title">Chap ko\'z testi</string>
+    <string name="near_vision_test_title">Yaqin ko\'rish testi</string>
+    <string name="daltonism_test_title">Daltonizm testi</string>
+    <string name="ad_not_loaded">Uzr, reklama ochilganidan so‘ng kirish mumkin.</string>
     <!-- Strings used for fragments for navigation -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 
@@ -56,7 +62,7 @@
     <string name="height_device">Qurilmani bemorning ko\'zi darajasida ushlab turganingizga ishonch hosil qiling</string>
 
     <string name="stay_distance">Belgilagan masofa tutib turish</string>
-    <string name="check_distance">Aldınlaw tańlaǵan aralıqńızde qurılmanı ustap turǵanıńızǵa isenim payda etiń.</string>
+    <string name="check_distance">Qurilmani avval tanlangan masofada ushlab turganingizga ishonch hosil qiling.</string>
 
     <string name="close_left_eye">Chap ko\'zingizni yoping</string>
     <string name="close_right_eye">O\'ng ko\'zingizni yoping</string>
@@ -85,7 +91,7 @@
     <string name="exercise_snake_trail">Ilon izi</string>
     <string name="exercise_blink_fast">Har ikki soniyada ko\'zingizni yuming</string>
     <string name="exercise_blink">Ko\'zingizni 2 soniya davomida yoping,keyin 5 soniya oching</string>
-    <string name="exercise_palming">Palming</string>
+    <string name="exercise_palming">Kaft mashqi</string>
     <string name="exercise_head_spinning">Ko\'zlaringizni bir nuqtaga qaratib, boshingizni chapga o\'ngga siljiting</string>
     <string name="exercise_focus_nose">Burunning uchiga qarang</string>
     <string name="exercise_massage_eyebrows">Qoshlarni massajlash</string>
@@ -237,4 +243,20 @@
 
     <string name="alarm_title">Ko\'z mashqlarini bajarish vaqti keldi!</string>
 
+    <string name="bluetooth_screen_device">Ekran qurilmasi</string><string name="bluetooth_controller_device">Boshqaruv qurilmasi</string><string name="bluetooth_listen">Tinglash</string><string name="status">Holat</string><string name="bluetooth_devices">Qurilmalar</string><string name="bluetooth_unavailable">Bluetooth mavjud emas</string><string name="bluetooth_visible">Yaqin qurilmalarga ko‘rinadi — Tinglashni bosing</string><string name="bluetooth_not_discoverable">Qurilma ko‘rinmayapti — jo‘natuvchi uni topa olmaydi</string><string name="bluetooth_permission_required">Bluetooth ruxsati kerak</string><string name="bluetooth_listening">Tinglanmoqda</string><string name="bluetooth_connected">Ulandi</string><string name="bluetooth_connection_failed">Ulanish amalga oshmadi</string><string name="bluetooth_connection_lost">Ulanish uzildi</string><string name="bluetooth_select_device">Qurilmani tanlang</string><string name="bluetooth_searching">Yaqindagi qurilmalar qidirilmoqda…</string><string name="bluetooth_discovery_failed">Qidirishni boshlab bo‘lmadi</string><string name="bluetooth_pairing">%1$s bilan bog‘lanilmoqda…</string><string name="bluetooth_pairing_failed">Bog‘lanishni boshlab bo‘lmadi</string><string name="bluetooth_not_supported">Bluetooth qo‘llab-quvvatlanmaydi</string><string name="bluetooth_permission_denied">Bluetooth ruxsati rad etildi</string><string name="unknown_device">Noma’lum qurilma</string><string name="device_paired">Bog‘langan</string><string name="tap_to_pair">Bog‘lash uchun bosing</string><string name="save_time">Vaqtni saqlash</string><string name="content_description_add">Qo‘shish</string><string name="dialog_title">Sarlavha</string>
+    <string name="error_generic">Xatolik</string><string name="update_failed">Yangilash muvaffaqiyatsiz tugadi!</string><string name="update_successful">Muvaffaqiyatli yangilandi!</string><string name="share_via">Ulashish</string><string name="bluetooth_test_measurement">LogMAR: %1$s\nO‘lcham: %2$s mm\nMasofa: 4 m</string><string name="vision_test_measurement">LogMAR: %1$s\nRasm o‘lchami: %2$s\nMasofa: %3$s</string><string name="alarm_preview">Yak, 20:00</string>
+    <string name="bluetooth_receiver">Qabul qiluvchi</string><string name="bluetooth_sender">Yuboruvchi</string><string name="bluetooth_make_visible">Qurilmani ko‘rinadigan qilish</string><string name="bluetooth_make_visible_status">Boshqa qurilma topishi uchun ko‘rinishni yoqing</string><string name="bluetooth_search_devices">Bluetooth qurilmalarni qidirish</string><string name="bluetooth_connection_image_description">Ikki Bluetooth qurilmasi orasidagi ulanish</string><string name="bluetooth_test_symbol_description">Ko‘z tekshiruvi belgisi</string>
+    <string name="vision_screening_result">Sizning taxminiy ko‘rish darajangiz: LogMAR %1$.1f</string>
+    <string name="vision_screening_notice">Bu natija skrining uchun mo‘ljallangan.\nAniq tibbiy xulosa uchun oftalmologga murojaat qiling.</string>
+    <string name="bluetooth_receiver_hint">Ko‘z testi belgilarini shu qurilmada ko‘rsating. Boshqaruv qurilmasi unga ulanadi.</string>
+    <string name="bluetooth_sender_hint">Ekran qurilmasini qidiring va ro‘yxatdan tanlang.</string>
+    <string name="bluetooth_no_devices">Topilgan qurilmalar shu yerda ko‘rinadi.</string>
+    <string name="bluetooth_choose_direction">E belgisining yo‘nalishini tanlang</string>
+    <string name="bluetooth_direction_up">Yuqori</string>
+    <string name="bluetooth_direction_right">O‘ng</string>
+    <string name="bluetooth_direction_down">Past</string>
+    <string name="bluetooth_direction_left">Chap</string>
+    <string name="bluetooth_question_progress">%1$d / %2$d-savol</string>
+    <string name="bluetooth_waiting_other_eye">Chap ko‘z testi tugadi. Boshqaruv qurilmasidagi ko‘rsatmaga amal qiling.</string>
+    <string name="bluetooth_test_finished">Test tugadi. Natijani boshqaruv qurilmasida ko‘ring.</string>
 </resources>

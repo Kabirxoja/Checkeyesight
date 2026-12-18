@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Check Eyesight</string>
+    <string name="check_eyesight">Vérifier la vue</string>
+    <string name="title_home">Vérifier la vue</string>
+    <string name="left_eye_test_title">Test de l’œil gauche</string>
+    <string name="near_vision_test_title">Test de vision de près</string>
+    <string name="daltonism_test_title">Test de daltonisme</string>
+    <string name="ad_not_loaded">Désolé, vous pourrez continuer uniquement après l’ouverture de la publicité.</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
 
-    <string name="next">Next</string>
-    <string name="home">Home</string>
+    <string name="next">Suivant</string>
+    <string name="home">Accueil</string>
     <string name="title1">Test de vision du symbole "E"</string>
     <string name="title2">Test de vision du symbole "C"</string>
     <string name="title3">Test de vision alphabétique</string>
@@ -83,7 +89,7 @@
     <string name="exercise_snake_trail">Trajectoire du serpent</string>
     <string name="exercise_blink_fast">Fermez les yeux toutes les deux secondes</string>
     <string name="exercise_blink">Fermez les yeux pendant 2 secondes et ouvrez-les pendant 5 secondes</string>
-    <string name="exercise_palming">Palming</string>
+    <string name="exercise_palming">Exercice des paumes</string>
     <string name="exercise_head_spinning">Tournez la tête de gauche à droite tout en gardant le regard fixé sur un point</string>
     <string name="exercise_focus_nose">Concentrez-vous sur votre nez</string>
     <string name="exercise_massage_eyebrows">Massage des sourcils</string>
@@ -242,4 +248,19 @@
 
     <string name="alarm_title">Il est temps de faire des exercices pour les yeux!</string>
 
+    <string name="bluetooth_screen_device">Appareil avec écran</string><string name="bluetooth_controller_device">Appareil de commande</string><string name="bluetooth_listen">Écouter</string><string name="status">État</string><string name="bluetooth_devices">Appareils</string><string name="bluetooth_unavailable">Bluetooth indisponible</string><string name="bluetooth_visible">Visible par les appareils proches — appuyez sur Écouter</string><string name="bluetooth_not_discoverable">Non détectable — l’émetteur ne peut pas trouver cet appareil</string><string name="bluetooth_permission_required">L’autorisation Bluetooth est requise</string><string name="bluetooth_listening">En attente de connexion</string><string name="bluetooth_connected">Connecté</string><string name="bluetooth_connection_failed">Échec de connexion</string><string name="bluetooth_connection_lost">Connexion perdue</string><string name="bluetooth_select_device">Sélectionnez un appareil</string><string name="bluetooth_searching">Recherche d’appareils proches…</string><string name="bluetooth_discovery_failed">Impossible de démarrer la recherche</string><string name="bluetooth_pairing">Association avec %1$s…</string><string name="bluetooth_pairing_failed">Impossible de démarrer l’association</string><string name="bluetooth_not_supported">Bluetooth n’est pas pris en charge</string><string name="bluetooth_permission_denied">Autorisation Bluetooth refusée</string><string name="unknown_device">Appareil inconnu</string><string name="device_paired">Associé</string><string name="tap_to_pair">Appuyez pour associer</string><string name="save_time">Enregistrer l’heure</string><string name="content_description_add">Ajouter</string><string name="dialog_title">Titre</string>
+    <string name="error_generic">Erreur</string><string name="update_failed">Échec de la mise à jour !</string><string name="update_successful">Mise à jour réussie !</string><string name="share_via">Partager via</string><string name="bluetooth_test_measurement">LogMAR : %1$s\nTaille : %2$s mm\nDistance : 4 m</string><string name="vision_test_measurement">LogMAR : %1$s\nTaille de l’image : %2$s\nDistance : %3$s</string><string name="alarm_preview">Dim, 20:00</string><string name="information" translatable="false">Information</string>
+    <string name="vision_screening_result">Votre niveau de vision estimé : LogMAR %1$.1f</string>
+    <string name="vision_screening_notice">Ce résultat sert uniquement au dépistage.\nConsultez un ophtalmologiste pour un avis médical.</string>
+    <string name="bluetooth_receiver_hint">Affichez les symboles du test sur cet appareil. L’appareil de commande s’y connectera.</string>
+    <string name="bluetooth_sender_hint">Recherchez l’appareil avec écran et sélectionnez-le dans la liste.</string>
+    <string name="bluetooth_no_devices">Les appareils trouvés apparaîtront ici.</string>
+    <string name="bluetooth_choose_direction">Choisissez l’orientation du E à l’écran</string>
+    <string name="bluetooth_direction_up">Haut</string>
+    <string name="bluetooth_direction_right">Droite</string>
+    <string name="bluetooth_direction_down">Bas</string>
+    <string name="bluetooth_direction_left">Gauche</string>
+    <string name="bluetooth_question_progress">Question %1$d sur %2$d</string>
+    <string name="bluetooth_waiting_other_eye">Test de l’œil gauche terminé. Suivez les instructions de l’appareil de commande.</string>
+    <string name="bluetooth_test_finished">Test terminé. Consultez le résultat sur l’appareil de commande.</string>
 </resources>

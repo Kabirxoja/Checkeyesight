@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Check Eyesight</string>
+    <string name="check_eyesight">Verificar a visão</string>
+    <string name="title_home">Verificar a visão</string>
+    <string name="left_eye_test_title">Teste do olho esquerdo</string>
+    <string name="near_vision_test_title">Teste de visão de perto</string>
+    <string name="daltonism_test_title">Teste de daltonismo</string>
+    <string name="ad_not_loaded">Desculpe, só poderá continuar depois de o anúncio abrir.</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
 
     <!-- Strings used for fragments for navigation -->
@@ -243,4 +249,19 @@
 
     <string name="alarm_title">É hora de fazer exercícios para os olhos!</string>
 
+    <string name="bluetooth_screen_device">Dispositivo com ecrã</string><string name="bluetooth_controller_device">Dispositivo de controlo</string><string name="bluetooth_listen">Aguardar</string><string name="status">Estado</string><string name="bluetooth_devices">Dispositivos</string><string name="bluetooth_unavailable">Bluetooth indisponível</string><string name="bluetooth_visible">Visível para dispositivos próximos — prima Aguardar</string><string name="bluetooth_not_discoverable">Não detetável — o emissor não consegue encontrar este dispositivo</string><string name="bluetooth_permission_required">É necessária permissão de Bluetooth</string><string name="bluetooth_listening">A aguardar ligação</string><string name="bluetooth_connected">Ligado</string><string name="bluetooth_connection_failed">Falha na ligação</string><string name="bluetooth_connection_lost">Ligação perdida</string><string name="bluetooth_select_device">Selecione um dispositivo</string><string name="bluetooth_searching">A procurar dispositivos próximos…</string><string name="bluetooth_discovery_failed">Não foi possível iniciar a procura</string><string name="bluetooth_pairing">A emparelhar com %1$s…</string><string name="bluetooth_pairing_failed">Não foi possível iniciar o emparelhamento</string><string name="bluetooth_not_supported">Bluetooth não é suportado</string><string name="bluetooth_permission_denied">Permissão Bluetooth recusada</string><string name="unknown_device">Dispositivo desconhecido</string><string name="device_paired">Emparelhado</string><string name="tap_to_pair">Toque para emparelhar</string><string name="save_time">Guardar hora</string><string name="content_description_add">Adicionar</string><string name="dialog_title">Título</string>
+    <string name="error_generic">Erro</string><string name="update_failed">Falha ao atualizar!</string><string name="update_successful">Atualizado com sucesso!</string><string name="share_via">Partilhar através de</string><string name="bluetooth_test_measurement">LogMAR: %1$s\nTamanho: %2$s mm\nDistância: 4 m</string><string name="vision_test_measurement">LogMAR: %1$s\nTamanho da imagem: %2$s\nDistância: %3$s</string><string name="alarm_preview">Dom, 20:00</string>
+    <string name="vision_screening_result">O seu nível de visão estimado: LogMAR %1$.1f</string>
+    <string name="vision_screening_notice">Este resultado destina-se apenas a rastreio.\nConsulte um oftalmologista para uma avaliação médica.</string>
+    <string name="bluetooth_receiver_hint">Mostre os símbolos do teste neste dispositivo. O controlador liga-se a ele.</string>
+    <string name="bluetooth_sender_hint">Procure o dispositivo com ecrã e selecione-o na lista.</string>
+    <string name="bluetooth_no_devices">Os dispositivos encontrados aparecem aqui.</string>
+    <string name="bluetooth_choose_direction">Escolha a direção do E no ecrã</string>
+    <string name="bluetooth_direction_up">Cima</string>
+    <string name="bluetooth_direction_right">Direita</string>
+    <string name="bluetooth_direction_down">Baixo</string>
+    <string name="bluetooth_direction_left">Esquerda</string>
+    <string name="bluetooth_question_progress">Pergunta %1$d de %2$d</string>
+    <string name="bluetooth_waiting_other_eye">Teste do olho esquerdo concluído. Siga as instruções do controlador.</string>
+    <string name="bluetooth_test_finished">Teste concluído. Consulte o resultado no controlador.</string>
 </resources>

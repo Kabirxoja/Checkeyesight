@@ -1,19 +1,13 @@
 package uz.kabir.checkeyesight.language
 
-import android.content.Context
 import android.content.Context.MODE_PRIVATE
-import android.content.res.Configuration
 import android.os.Bundle
-import android.util.Log
 import android.view.*
 import androidx.fragment.app.Fragment
 import androidx.navigation.findNavController
-import androidx.navigation.fragment.NavHostFragment
 import uz.kabir.checkeyesight.R
 import uz.kabir.checkeyesight.databinding.FragmentChooseLanguageBinding
 import uz.kabir.checkeyesight.language.Constants.KEY_PENDING_NAV
-import java.util.*
-import androidx.core.content.edit
 
 class ChooseLanguageFragment : Fragment() {
 
@@ -36,15 +30,14 @@ class ChooseLanguageFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val sharedPref = context?.getSharedPreferences(Constants.SHARED_PREFERENCE_NAME, MODE_PRIVATE)
-        val getCountry = sharedPref!!.getString(Constants.LANGUAGE, "")
+        val currentLanguage = LanguageHelper.currentLanguageTag()?.substringBefore('-').orEmpty()
 
         val languages = listOf(
             Language("uz", "UZ", binding.btnUzbekSelected, binding.txtUzbek),
             Language("en", "US", binding.btnEnglishSelected, binding.txtUk),
             Language("ru", "RU", binding.btnRussianSelected, binding.txtRussia),
             Language("kaa", "", binding.btnKarakalpakSelected, binding.txtKarakalpak),
-            Language("fr", "Re", binding.btnFrenchSelected, binding.txtFrance),
+            Language("fr", "FR", binding.btnFrenchSelected, binding.txtFrance),
             Language("es", "ES", binding.btnSpanishSelected, binding.txtSpain),
             Language("pt", "PT", binding.btnPortugueseSelected, binding.txtPortugal),
         )
@@ -56,13 +49,12 @@ class ChooseLanguageFragment : Fragment() {
                 selectedLanguageCountry = language.country
                 binding.complete.visibility = View.VISIBLE
                 updateUI(language, languages)
-                saveSelectedLanguage(selectedLanguageCode, selectedLanguageCountry)
             }
         }
 
 
         languages.find {
-            it.code == getCountry
+            it.code == currentLanguage
         }?.let {
             updateUI(it, languages)
         }
@@ -70,7 +62,7 @@ class ChooseLanguageFragment : Fragment() {
 
         binding.complete.setOnClickListener {
 
-            saveSelectedLanguage(selectedLanguageCode, selectedLanguageCountry)
+            if (selectedLanguageCode.isBlank()) return@setOnClickListener
 
             val pref = requireContext().getSharedPreferences(
                 Constants.SHARED_PREFERENCE_NAME,
@@ -81,11 +73,24 @@ class ChooseLanguageFragment : Fragment() {
                 .putBoolean(KEY_PENDING_NAV, true)
                 .apply()
 
-            LanguageHelper.applyAppLocale(
-                requireContext(),
-                selectedLanguageCode,
-                selectedLanguageCountry
-            )
+            binding.complete.isEnabled = false
+            binding.root.animate()
+                .alpha(0f)
+                .setDuration(120L)
+                .withEndAction {
+                    // AppCompat recreates the activity to apply its locale.
+                    // Fading the current surface out first prevents the
+                    // default blank/black frame from being visible.
+                    requireActivity().overridePendingTransition(
+                        android.R.anim.fade_in,
+                        android.R.anim.fade_out,
+                    )
+                    LanguageHelper.setApplicationLocale(
+                        selectedLanguageCode,
+                        selectedLanguageCountry,
+                    )
+                }
+                .start()
         }
 
 
@@ -101,22 +106,6 @@ class ChooseLanguageFragment : Fragment() {
                 language.textView.setTextColor(resources.getColor(R.color.white))
             }
         }
-    }
-
-
-    private fun saveSelectedLanguage(language: String, country: String) {
-
-        if (language.isBlank() || country.isBlank()) return
-
-        // get shared preference
-        val pref = requireContext().getSharedPreferences(
-            Constants.SHARED_PREFERENCE_NAME,
-            MODE_PRIVATE
-        )
-        pref.edit()
-            .putString(Constants.LANGUAGE, language)
-            .putString(Constants.LANGUAGE_COUNTRY, country)
-            .apply()
     }
 
 

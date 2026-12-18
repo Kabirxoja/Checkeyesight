@@ -16,7 +16,7 @@
             android:layout_toStartOf="@id/btnEdit"
             android:layout_marginEnd="8dp"
             android:gravity="start"
-            android:text="Dush, 20:00"
+            android:text="@string/alarm_preview"
             android:textColor="@color/white"
             android:textSize="14sp"
 

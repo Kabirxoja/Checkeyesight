@@ -70,13 +70,13 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Check "
+            android:text="@string/brand_check"
             android:textColor="@color/main_color" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Eyesight" />
+            android:text="@string/brand_eyesight" />
 
     </LinearLayout>
 

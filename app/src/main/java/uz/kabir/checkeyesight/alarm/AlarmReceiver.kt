@@ -17,7 +17,7 @@ import kotlinx.coroutines.launch
 import uz.kabir.checkeyesight.R
 import uz.kabir.checkeyesight.MainActivity
 import uz.kabir.checkeyesight.alarm.db.AlarmDatabase
-import uz.kabir.checkeyesight.language.LanguageHelper.wrapContext
+import uz.kabir.checkeyesight.language.LanguageHelper.localizedContext
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -53,7 +53,7 @@ class AlarmReceiver : BroadcastReceiver() {
 
     fun showNotification(context: Context, intent: Intent?) {
         Log.d("ALARM_TEST", "Alarm fired at ${System.currentTimeMillis()}")
-        val localizedContext = wrapContext(context)
+        val localizedContext = localizedContext(context)
 
         val alarmId = intent?.getIntExtra("ALARM_ID", 0) ?: 0
         val alarmTimeMillis = intent?.getLongExtra("ALARM_TITLE", 0L) ?: 0

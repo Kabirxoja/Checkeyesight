@@ -37,7 +37,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="9"
-                    android:text="Dushanba"
+                    android:text="@string/monday"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -70,7 +70,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="9"
-                    android:text="Seshanba"
+                    android:text="@string/tuesday"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -97,7 +97,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="9"
-                    android:text="Chorshanba"
+                    android:text="@string/wednesday"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -126,7 +126,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="9"
-                    android:text="Payshanba"
+                    android:text="@string/thursday"
                     android:textSize="16sp"
                     android:textStyle="bold"
 
@@ -160,7 +160,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="9"
-                    android:text="Juma"
+                    android:text="@string/friday"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -187,7 +187,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="9"
-                    android:text="Shanba"
+                    android:text="@string/saturday"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -216,7 +216,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="9"
-                    android:text="Yakshanba"
+                    android:text="@string/sunday"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -241,7 +241,7 @@
             android:layout_gravity="center_horizontal"
             android:background="@drawable/btn_background_selected"
             android:elevation="30dp"
-            android:text="Save time"
+            android:text="@string/save_time"
             android:textAllCaps="true"
             android:textColor="@color/colorWhite"
             android:textSize="18sp"

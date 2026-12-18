@@ -1,6 +1,9 @@
 package uz.kabir.checkeyesight.home
 
 import android.app.Activity.RESULT_OK
+import android.content.res.Configuration
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.StateListDrawable
 import android.os.Bundle
 import android.util.Log
 import android.view.*
@@ -13,8 +16,12 @@ import androidx.activity.result.ActivityResult
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.navigation.fragment.findNavController
 import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.AdListener
+import com.google.android.gms.ads.LoadAdError
+import uz.kabir.checkeyesight.ads.AdManager
 import com.google.android.material.tabs.TabLayoutMediator
 import com.google.android.play.core.appupdate.AppUpdateInfo
 import com.google.android.play.core.appupdate.AppUpdateManager
@@ -92,32 +99,49 @@ class HomeFragment : Fragment() {
             ActivityResultContracts.StartIntentSenderForResult()
         ) { result: ActivityResult ->
             if (result.resultCode != RESULT_OK) {
-                Toast.makeText(requireContext(), "Update failed!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), R.string.update_failed, Toast.LENGTH_SHORT).show()
             } else {
-                Toast.makeText(requireContext(), "Update successful!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), R.string.update_successful, Toast.LENGTH_SHORT).show()
             }
         }
 
         checkForUpdate()
 
-        val adapter = activity?.supportFragmentManager?.let { MyPagerAdapter(it, lifecycle) }
-        binding.viewpager.adapter = adapter
+        binding.viewpager.adapter = MyPagerAdapter(this)
 
         TabLayoutMediator(binding.tabs, binding.viewpager) { tab, position ->
             when (position) {
                 0 -> tab.text = getString(R.string.tab_layout1)
                 1 -> tab.text = getString(R.string.tab_layout2)
             }
-            marginTabLayout()
         }.attach()
+        applyThemeResources()
 
         // Banner
         bannerAdmob()
+        AdManager.preload(requireContext())
     }
 
-    fun bannerAdmob(){
-        val adRequest= AdRequest.Builder().build()
-        binding.bannerAdView.loadAd(adRequest)
+    private fun bannerAdmob() {
+        val adView = binding.bannerAdView
+        adView.visibility = View.GONE
+        adView.alpha = 0f
+        val adRequest = AdRequest.Builder().build()
+        adView.adListener = object : AdListener() {
+            override fun onAdLoaded() {
+                if (_binding == null) return
+                adView.visibility = View.VISIBLE
+                adView.animate().cancel()
+                adView.animate().alpha(1f).setDuration(180L).start()
+            }
+
+            override fun onAdFailedToLoad(error: LoadAdError) {
+                adView.animate().cancel()
+                adView.alpha = 0f
+                adView.visibility = View.GONE
+            }
+        }
+        adView.loadAd(adRequest)
     }
 
     private fun checkForUpdate() {
@@ -190,12 +214,53 @@ class HomeFragment : Fragment() {
             }
     }
 
-    private fun marginTabLayout() {
-        for (i in 0 until binding.tabs.tabCount) {
-            val tab = (binding.tabs.getChildAt(0) as ViewGroup).getChildAt(i)
-            val p = tab.layoutParams as ViewGroup.MarginLayoutParams
-            p.setMargins(0, 0, 0, 0)
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        applyThemeResources(newConfig)
+    }
+
+    private fun applyThemeResources(configuration: Configuration = resources.configuration) {
+        val currentBinding = _binding ?: return
+        val context = requireContext()
+        val isNightMode = configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
+                Configuration.UI_MODE_NIGHT_YES
+
+        val tabBackground = ContextCompat.getColor(
+            context,
+            if (isNightMode) R.color.tab_dark_background else R.color.tab_light_background,
+        )
+        val selectedTabBackground = ContextCompat.getColor(
+            context,
+            if (isNightMode) R.color.tab_dark_selected_background else R.color.tab_light_selected_background,
+        )
+        val tabText = ContextCompat.getColor(
+            context,
+            if (isNightMode) R.color.tab_dark_text else R.color.tab_light_text,
+        )
+        val selectedTabText = ContextCompat.getColor(
+            context,
+            if (isNightMode) R.color.tab_dark_selected_text else R.color.tab_light_selected_text,
+        )
+
+        currentBinding.root.setBackgroundColor(ContextCompat.getColor(context, R.color.surface_color))
+        currentBinding.tabs.background = roundedTabDrawable(tabBackground)
+        currentBinding.tabs.setTabTextColors(tabText, selectedTabText)
+        val tabStrip = currentBinding.tabs.getChildAt(0) as? ViewGroup
+        repeat(tabStrip?.childCount ?: 0) { index ->
+            tabStrip?.getChildAt(index)?.background = StateListDrawable().apply {
+                addState(
+                    intArrayOf(android.R.attr.state_selected),
+                    roundedTabDrawable(selectedTabBackground),
+                )
+                addState(intArrayOf(), roundedTabDrawable(tabBackground))
+            }
         }
+    }
+
+    private fun roundedTabDrawable(color: Int) = GradientDrawable().apply {
+        shape = GradientDrawable.RECTANGLE
+        cornerRadius = 16f * resources.displayMetrics.density
+        setColor(color)
     }
 
     override fun onCreateOptionsMenu(menu1: Menu, inflater1: MenuInflater) {
@@ -205,6 +270,7 @@ class HomeFragment : Fragment() {
     }
 
     override fun onDestroyView() {
+        binding.bannerAdView.destroy()
         super.onDestroyView()
         _binding = null
     }

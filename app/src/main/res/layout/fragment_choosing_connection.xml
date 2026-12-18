@@ -10,29 +10,31 @@
 
     <Button
         android:id="@+id/read_btn"
-        android:layout_width="wrap_content"
+        style="@style/Widget.App.Button.Icon"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:background="@drawable/btn_background_selected"
-        android:paddingHorizontal="12dp"
-        android:text="recipient"
-        android:textColor="@color/white"
+        android:layout_marginHorizontal="32dp"
+        android:layout_marginTop="12dp"
+        android:drawableStart="@android:drawable/ic_menu_view"
+        android:drawablePadding="12dp"
+        android:gravity="center"
+        android:text="@string/bluetooth_receiver"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/write_btn"
-        app:layout_constraintTop_toBottomOf="@+id/imageView4" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/write_btn" />
 
     <Button
         android:id="@+id/write_btn"
-        android:layout_width="wrap_content"
+        style="@style/Widget.App.Button.Icon"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="32dp"
         android:layout_marginTop="20dp"
-        android:background="@drawable/btn_background_selected"
-        android:paddingHorizontal="12dp"
-        android:text="sender"
-        android:textColor="@color/white"
-        app:layout_constraintEnd_toStartOf="@+id/read_btn"
-        app:layout_constraintHorizontal_bias="0.5"
+        android:drawableStart="@android:drawable/ic_menu_send"
+        android:drawablePadding="12dp"
+        android:gravity="center"
+        android:text="@string/bluetooth_sender"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/imageView4" />
 

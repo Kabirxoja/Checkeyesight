@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Check Eyesight</string>
+    <string name="check_eyesight">Check Eyesight</string>
+    <string name="title_home">Check Eyesight</string>
+    <string name="left_eye_test_title">Left Eye Test</string>
+    <string name="near_vision_test_title">Near Vision Test</string>
+    <string name="daltonism_test_title">Daltonism Test</string>
+    <string name="ad_not_loaded">Sorry, you can continue only after the ad opens.</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
 
     <!-- Strings used for fragments for navigation -->
@@ -235,4 +241,61 @@
 
     <string name="alarm_title">It\'s time to do eye exercise!</string>
 
+    <string name="bluetooth_screen_device">Screen device</string>
+    <string name="bluetooth_controller_device">Controller device</string>
+    <string name="bluetooth_listen">Listen</string>
+    <string name="status">Status</string>
+    <string name="bluetooth_devices">Devices</string>
+    <string name="bluetooth_unavailable">Bluetooth unavailable</string>
+    <string name="bluetooth_visible">Visible to nearby devices — press Listen</string>
+    <string name="bluetooth_not_discoverable">Not discoverable — sender cannot find this device</string>
+    <string name="bluetooth_permission_required">Bluetooth permission is required</string>
+    <string name="bluetooth_listening">Listening</string>
+    <string name="bluetooth_connected">Connected</string>
+    <string name="bluetooth_connection_failed">Connection failed</string>
+    <string name="bluetooth_connection_lost">Connection lost</string>
+    <string name="bluetooth_select_device">Select a device</string>
+    <string name="bluetooth_searching">Searching nearby devices…</string>
+    <string name="bluetooth_discovery_failed">Could not start discovery</string>
+    <string name="bluetooth_pairing">Pairing with %1$s…</string>
+    <string name="bluetooth_pairing_failed">Pairing could not start</string>
+    <string name="bluetooth_not_supported">Bluetooth is not supported</string>
+    <string name="bluetooth_permission_denied">Bluetooth permission denied</string>
+    <string name="unknown_device">Unknown device</string>
+    <string name="device_paired">Paired</string>
+    <string name="tap_to_pair">Tap to pair</string>
+    <string name="save_time">Save time</string>
+    <string name="content_description_add">Add</string>
+    <string name="dialog_title">Title</string>
+    <string name="error_generic">Error</string>
+    <string name="update_failed">Update failed!</string>
+    <string name="update_successful">Update successful!</string>
+    <string name="share_via">Share via</string>
+    <string name="bluetooth_test_measurement">LogMAR: %1$s\nSize: %2$s mm\nDistance: 4 m</string>
+    <string name="vision_test_measurement">LogMAR: %1$s\nImage size: %2$s\nDistance: %3$s</string>
+    <string name="logmar" translatable="false">LogMAR</string>
+    <string name="snellen" translatable="false">Snellen</string>
+    <string name="calculation_header_1" translatable="false">Header 1</string>
+    <string name="calculation_header_2" translatable="false">Header 2</string>
+    <string name="calculation_header_3" translatable="false">Header 3</string>
+    <string name="calculation_value_1" translatable="false">Value 1</string>
+    <string name="calculation_value_2" translatable="false">Value 2</string>
+    <string name="calculation_value_3" translatable="false">Value 3</string>
+    <string name="alarm_preview">Sun, 20:00</string>
+    <string name="vision_test_symbol" translatable="false">EsC</string>
+    <string name="brand_check" translatable="false">Check</string>
+    <string name="brand_eyesight" translatable="false">Eyesight</string>
+    <string name="vision_screening_result">Your estimated vision level: LogMAR %1$.1f</string>
+    <string name="vision_screening_notice">This result is for screening only.\nConsult an ophthalmologist for a medical assessment.</string>
+    <string name="bluetooth_receiver_hint">Show the eye-test symbols on this device. The controller connects to it.</string>
+    <string name="bluetooth_sender_hint">Search for the screen device and select it from the list.</string>
+    <string name="bluetooth_no_devices">Found devices will appear here.</string>
+    <string name="bluetooth_choose_direction">Choose the direction of the E on the screen</string>
+    <string name="bluetooth_direction_up">Up</string>
+    <string name="bluetooth_direction_right">Right</string>
+    <string name="bluetooth_direction_down">Down</string>
+    <string name="bluetooth_direction_left">Left</string>
+    <string name="bluetooth_question_progress">Question %1$d of %2$d</string>
+    <string name="bluetooth_waiting_other_eye">Left-eye test complete. Follow the controller instructions.</string>
+    <string name="bluetooth_test_finished">Test complete. View the results on the controller device.</string>
 </resources>

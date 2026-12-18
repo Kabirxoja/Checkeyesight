@@ -233,7 +233,7 @@ class NearVisionFragment : Fragment() {
                 convertSizeImage(sizeText, resultText)
             }
             else -> {
-                Toast.makeText(context, "Error", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, R.string.error_generic, Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -246,9 +246,9 @@ class NearVisionFragment : Fragment() {
         builder.setView(dialogView)
 
         val cancel = dialogView.findViewById<Button>(R.id.dialog_cancel_button)
-        cancel.text = "don't mention"
+        cancel.text = getString(R.string.dont_mention)
         val start = dialogView.findViewById<Button>(R.id.dialog_start_button)
-        start.text = "Ok"
+        start.text = getString(R.string.okay)
 
         val dialogTitle = dialogView.findViewById<TextView>(R.id.dialog_title)
         dialogTitle.text = getString(R.string.rotate_phone)
